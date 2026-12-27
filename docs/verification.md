@@ -15,3 +15,7 @@ The 1% case completed both searches; the other two linear attempts were capped a
 Environment: Node v24.24.0, linux x64, INTEL(R) XEON(R) PLATINUM 8573C.
 
 Raw five-run samples: [JSON](../benchmarks/recheck-2026-12-27.json) and [CSV](../benchmarks/recheck-2026-12-27.csv).
+
+## Submission completion audit
+
+The Vercel production deployment reported Ready and all eight test groups passed. On 27 December 2026, a fresh unauthenticated HTTP session returned the public homepage, GET /api/health, POST /api/compare (exact answer 9, sites 0,9,20) and GET /api/benchmarks (12 original rows). In the browser, the sample and five-sensor case both returned the expected results and the benchmark table rendered. The additional exact prescribed benchmark was run separately; see the new raw files and chart linked in README.

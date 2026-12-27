@@ -1,0 +1,1056 @@
+{
+  "generatedAt": "2026-12-27T11:45:36.334Z",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logicalCpus": 9,
+    "memoryBytes": 10451398656
+  },
+  "methodology": {
+    "positions": 50000,
+    "k": 2,
+    "repeats": 5,
+    "ranges": [
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "fractions": [
+      0.01,
+      0.5,
+      0.99
+    ],
+    "notes": "Exact prescribed coordinates round(i*end/(M-1)); M=50,000 entries, K=2, LO=1, HI=1,000/10,000/100,000/1,000,000, end=round(HI*f) for f=1%,50%,99%. Rounded duplicates are retained to match the supplied workload and cannot both be chosen at positive spacing. The live API still rejects duplicate sites. Five measured repetitions per eligible method; three warm-up pairs excluded, alternating order, same sorted data and greedy check. p95 is mean of per-run nearest-rank p95. Search timing excludes construction, sorting, placement reconstruction and p95 postprocessing. Linear is skipped at HI=1,000,000 per original rule, not a measured speedup."
+  },
+  "rows": [
+    {
+      "rangeSize": 1000,
+      "fraction": 0.01,
+      "boundary": "1%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 11,
+      "target": 10,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10,
+        "calls": 11,
+        "elapsedMs": 0.6071115999999961,
+        "p95CheckMs": 0.2880843999999911,
+        "solvesPerSecond": 1647.1436223587334,
+        "runs": [
+          {
+            "answer": 10,
+            "calls": 11,
+            "elapsedMs": 0.3637249999999881,
+            "p95CheckMs": 0.05835599999997498
+          },
+          {
+            "answer": 10,
+            "calls": 11,
+            "elapsedMs": 0.5867409999999893,
+            "p95CheckMs": 0.33774199999999155
+          },
+          {
+            "answer": 10,
+            "calls": 11,
+            "elapsedMs": 1.4512060000000133,
+            "p95CheckMs": 0.8843740000000082
+          },
+          {
+            "answer": 10,
+            "calls": 11,
+            "elapsedMs": 0.35479999999998313,
+            "p95CheckMs": 0.11731599999998821
+          },
+          {
+            "answer": 10,
+            "calls": 11,
+            "elapsedMs": 0.2790860000000066,
+            "p95CheckMs": 0.04263399999999251
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10,
+        "calls": 10,
+        "elapsedMs": 0.7982883999999956,
+        "p95CheckMs": 0.31872340000000465,
+        "solvesPerSecond": 1252.6801090934123,
+        "runs": [
+          {
+            "answer": 10,
+            "calls": 10,
+            "elapsedMs": 0.414260999999982,
+            "p95CheckMs": 0.050499999999999545
+          },
+          {
+            "answer": 10,
+            "calls": 10,
+            "elapsedMs": 0.4670590000000061,
+            "p95CheckMs": 0.06132800000000316
+          },
+          {
+            "answer": 10,
+            "calls": 10,
+            "elapsedMs": 1.7548960000000022,
+            "p95CheckMs": 0.8678460000000143
+          },
+          {
+            "answer": 10,
+            "calls": 10,
+            "elapsedMs": 0.5726319999999987,
+            "p95CheckMs": 0.20967899999999418
+          },
+          {
+            "answer": 10,
+            "calls": 10,
+            "elapsedMs": 0.7825939999999889,
+            "p95CheckMs": 0.40426400000001195
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 11,
+      "speedup": 0.7605166253198712
+    },
+    {
+      "rangeSize": 1000,
+      "fraction": 0.5,
+      "boundary": "50%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 501,
+      "target": 500,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500,
+        "calls": 501,
+        "elapsedMs": 30.680516599999997,
+        "p95CheckMs": 0.11714840000001345,
+        "solvesPerSecond": 32.59397529179805,
+        "runs": [
+          {
+            "answer": 500,
+            "calls": 501,
+            "elapsedMs": 26.524383,
+            "p95CheckMs": 0.09002900000001546
+          },
+          {
+            "answer": 500,
+            "calls": 501,
+            "elapsedMs": 34.51714799999999,
+            "p95CheckMs": 0.1272739999999999
+          },
+          {
+            "answer": 500,
+            "calls": 501,
+            "elapsedMs": 31.311649000000017,
+            "p95CheckMs": 0.14793699999998466
+          },
+          {
+            "answer": 500,
+            "calls": 501,
+            "elapsedMs": 32.05203,
+            "p95CheckMs": 0.12320900000003121
+          },
+          {
+            "answer": 500,
+            "calls": 501,
+            "elapsedMs": 28.997372999999982,
+            "p95CheckMs": 0.09729300000003605
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500,
+        "calls": 9,
+        "elapsedMs": 1.0585178000000042,
+        "p95CheckMs": 0.42528720000001385,
+        "solvesPerSecond": 944.7172262951044,
+        "runs": [
+          {
+            "answer": 500,
+            "calls": 9,
+            "elapsedMs": 0.7036339999999939,
+            "p95CheckMs": 0.27622400000001335
+          },
+          {
+            "answer": 500,
+            "calls": 9,
+            "elapsedMs": 1.9159870000000012,
+            "p95CheckMs": 1.3486050000000205
+          },
+          {
+            "answer": 500,
+            "calls": 9,
+            "elapsedMs": 1.39674500000001,
+            "p95CheckMs": 0.3468740000000139
+          },
+          {
+            "answer": 500,
+            "calls": 9,
+            "elapsedMs": 0.6285500000000184,
+            "p95CheckMs": 0.0695840000000203
+          },
+          {
+            "answer": 500,
+            "calls": 9,
+            "elapsedMs": 0.6476729999999975,
+            "p95CheckMs": 0.08514900000000125
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 501,
+      "speedup": 28.984412543652905
+    },
+    {
+      "rangeSize": 1000,
+      "fraction": 0.99,
+      "boundary": "99%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 991,
+      "target": 990,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990,
+        "calls": 991,
+        "elapsedMs": 56.45619220000001,
+        "p95CheckMs": 0.12498760000001993,
+        "solvesPerSecond": 17.712848866204613,
+        "runs": [
+          {
+            "answer": 990,
+            "calls": 991,
+            "elapsedMs": 58.67260900000002,
+            "p95CheckMs": 0.14256800000003977
+          },
+          {
+            "answer": 990,
+            "calls": 991,
+            "elapsedMs": 50.595965999999976,
+            "p95CheckMs": 0.08954299999999193
+          },
+          {
+            "answer": 990,
+            "calls": 991,
+            "elapsedMs": 61.45047800000003,
+            "p95CheckMs": 0.1324510000000032
+          },
+          {
+            "answer": 990,
+            "calls": 991,
+            "elapsedMs": 64.63714800000002,
+            "p95CheckMs": 0.17592500000000655
+          },
+          {
+            "answer": 990,
+            "calls": 991,
+            "elapsedMs": 46.92475999999999,
+            "p95CheckMs": 0.08445100000005823
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990,
+        "calls": 10,
+        "elapsedMs": 1.1944283999999812,
+        "p95CheckMs": 0.45146180000000413,
+        "solvesPerSecond": 837.2205483392858,
+        "runs": [
+          {
+            "answer": 990,
+            "calls": 10,
+            "elapsedMs": 0.8702749999999924,
+            "p95CheckMs": 0.20501000000001568
+          },
+          {
+            "answer": 990,
+            "calls": 10,
+            "elapsedMs": 1.0527719999999476,
+            "p95CheckMs": 0.4065249999999878
+          },
+          {
+            "answer": 990,
+            "calls": 10,
+            "elapsedMs": 1.0223459999999704,
+            "p95CheckMs": 0.4907929999999965
+          },
+          {
+            "answer": 990,
+            "calls": 10,
+            "elapsedMs": 1.5576829999999973,
+            "p95CheckMs": 0.5906870000000026
+          },
+          {
+            "answer": 990,
+            "calls": 10,
+            "elapsedMs": 1.469065999999998,
+            "p95CheckMs": 0.5642940000000181
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 991,
+      "speedup": 47.26628419083212
+    },
+    {
+      "rangeSize": 10000,
+      "fraction": 0.01,
+      "boundary": "1%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 101,
+      "target": 100,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 100,
+        "calls": 101,
+        "elapsedMs": 5.113937399999986,
+        "p95CheckMs": 0.1120221999999785,
+        "solvesPerSecond": 195.54404400804805,
+        "runs": [
+          {
+            "answer": 100,
+            "calls": 101,
+            "elapsedMs": 8.313183999999978,
+            "p95CheckMs": 0.1353159999999889
+          },
+          {
+            "answer": 100,
+            "calls": 101,
+            "elapsedMs": 3.988756999999964,
+            "p95CheckMs": 0.062430999999946835
+          },
+          {
+            "answer": 100,
+            "calls": 101,
+            "elapsedMs": 3.6409869999999955,
+            "p95CheckMs": 0.07444999999995616
+          },
+          {
+            "answer": 100,
+            "calls": 101,
+            "elapsedMs": 3.347664000000009,
+            "p95CheckMs": 0.061173000000053435
+          },
+          {
+            "answer": 100,
+            "calls": 101,
+            "elapsedMs": 6.279094999999984,
+            "p95CheckMs": 0.22674099999994723
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 100,
+        "calls": 14,
+        "elapsedMs": 1.4413045999999894,
+        "p95CheckMs": 0.575983599999995,
+        "solvesPerSecond": 693.8158665420254,
+        "runs": [
+          {
+            "answer": 100,
+            "calls": 14,
+            "elapsedMs": 2.142133999999942,
+            "p95CheckMs": 1.2741039999999657
+          },
+          {
+            "answer": 100,
+            "calls": 14,
+            "elapsedMs": 0.9932840000000169,
+            "p95CheckMs": 0.12369100000000799
+          },
+          {
+            "answer": 100,
+            "calls": 14,
+            "elapsedMs": 0.8875530000000253,
+            "p95CheckMs": 0.08577500000001237
+          },
+          {
+            "answer": 100,
+            "calls": 14,
+            "elapsedMs": 1.1407669999999825,
+            "p95CheckMs": 0.2620170000000144
+          },
+          {
+            "answer": 100,
+            "calls": 14,
+            "elapsedMs": 2.0427849999999808,
+            "p95CheckMs": 1.1343309999999747
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 101,
+      "speedup": 3.548130908622663
+    },
+    {
+      "rangeSize": 10000,
+      "fraction": 0.5,
+      "boundary": "50%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 5001,
+      "target": 5000,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 5000,
+        "calls": 5001,
+        "elapsedMs": 172.74026060000003,
+        "p95CheckMs": 0.0575059999999894,
+        "solvesPerSecond": 5.789038389351601,
+        "runs": [
+          {
+            "answer": 5000,
+            "calls": 5001,
+            "elapsedMs": 241.86154,
+            "p95CheckMs": 0.05909200000007786
+          },
+          {
+            "answer": 5000,
+            "calls": 5001,
+            "elapsedMs": 207.3233970000001,
+            "p95CheckMs": 0.06371899999999187
+          },
+          {
+            "answer": 5000,
+            "calls": 5001,
+            "elapsedMs": 115.38496200000009,
+            "p95CheckMs": 0.042372999999997774
+          },
+          {
+            "answer": 5000,
+            "calls": 5001,
+            "elapsedMs": 149.7338440000001,
+            "p95CheckMs": 0.06031599999982973
+          },
+          {
+            "answer": 5000,
+            "calls": 5001,
+            "elapsedMs": 149.39755999999988,
+            "p95CheckMs": 0.06203000000004977
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 5000,
+        "calls": 13,
+        "elapsedMs": 0.7139819999999645,
+        "p95CheckMs": 0.10854400000000623,
+        "solvesPerSecond": 1400.5955332207952,
+        "runs": [
+          {
+            "answer": 5000,
+            "calls": 13,
+            "elapsedMs": 0.9023280000000113,
+            "p95CheckMs": 0.09386200000005829
+          },
+          {
+            "answer": 5000,
+            "calls": 13,
+            "elapsedMs": 0.8167899999998554,
+            "p95CheckMs": 0.18490199999996548
+          },
+          {
+            "answer": 5000,
+            "calls": 13,
+            "elapsedMs": 0.6053399999998419,
+            "p95CheckMs": 0.06832699999995384
+          },
+          {
+            "answer": 5000,
+            "calls": 13,
+            "elapsedMs": 0.603074000000106,
+            "p95CheckMs": 0.07364400000005844
+          },
+          {
+            "answer": 5000,
+            "calls": 13,
+            "elapsedMs": 0.6423780000000079,
+            "p95CheckMs": 0.12198499999999513
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 5001,
+      "speedup": 241.93923740375615
+    },
+    {
+      "rangeSize": 10000,
+      "fraction": 0.99,
+      "boundary": "99%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 9901,
+      "target": 9900,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 9900,
+        "calls": 9901,
+        "elapsedMs": 372.4600128,
+        "p95CheckMs": 0.06172540000006847,
+        "solvesPerSecond": 2.684851972383329,
+        "runs": [
+          {
+            "answer": 9900,
+            "calls": 9901,
+            "elapsedMs": 286.612345,
+            "p95CheckMs": 0.050306000000091444
+          },
+          {
+            "answer": 9900,
+            "calls": 9901,
+            "elapsedMs": 484.9643900000001,
+            "p95CheckMs": 0.058522000000266416
+          },
+          {
+            "answer": 9900,
+            "calls": 9901,
+            "elapsedMs": 433.2090109999999,
+            "p95CheckMs": 0.05774599999995189
+          },
+          {
+            "answer": 9900,
+            "calls": 9901,
+            "elapsedMs": 421.186111,
+            "p95CheckMs": 0.09686499999997977
+          },
+          {
+            "answer": 9900,
+            "calls": 9901,
+            "elapsedMs": 236.32820700000002,
+            "p95CheckMs": 0.04518800000005285
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 9900,
+        "calls": 14,
+        "elapsedMs": 0.9180135999999492,
+        "p95CheckMs": 0.2836476000001767,
+        "solvesPerSecond": 1089.3084808330239,
+        "runs": [
+          {
+            "answer": 9900,
+            "calls": 14,
+            "elapsedMs": 0.6930869999998777,
+            "p95CheckMs": 0.11033999999995103
+          },
+          {
+            "answer": 9900,
+            "calls": 14,
+            "elapsedMs": 1.5324099999997998,
+            "p95CheckMs": 0.7809000000002015
+          },
+          {
+            "answer": 9900,
+            "calls": 14,
+            "elapsedMs": 0.8243290000000343,
+            "p95CheckMs": 0.21104200000036144
+          },
+          {
+            "answer": 9900,
+            "calls": 14,
+            "elapsedMs": 0.6451200000001336,
+            "p95CheckMs": 0.09900100000004386
+          },
+          {
+            "answer": 9900,
+            "calls": 14,
+            "elapsedMs": 0.8951219999999012,
+            "p95CheckMs": 0.21695500000032553
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 9901,
+      "speedup": 405.72385071421667
+    },
+    {
+      "rangeSize": 100000,
+      "fraction": 0.01,
+      "boundary": "1%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 1001,
+      "target": 1000,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 1000,
+        "calls": 1001,
+        "elapsedMs": 24.441634799999974,
+        "p95CheckMs": 0.04770019999996293,
+        "solvesPerSecond": 40.9137935405205,
+        "runs": [
+          {
+            "answer": 1000,
+            "calls": 1001,
+            "elapsedMs": 24.73987299999999,
+            "p95CheckMs": 0.053558999999950174
+          },
+          {
+            "answer": 1000,
+            "calls": 1001,
+            "elapsedMs": 23.169311000000107,
+            "p95CheckMs": 0.04213600000002771
+          },
+          {
+            "answer": 1000,
+            "calls": 1001,
+            "elapsedMs": 25.232618999999886,
+            "p95CheckMs": 0.047528999999940424
+          },
+          {
+            "answer": 1000,
+            "calls": 1001,
+            "elapsedMs": 26.289196000000175,
+            "p95CheckMs": 0.053404999999656866
+          },
+          {
+            "answer": 1000,
+            "calls": 1001,
+            "elapsedMs": 22.777174999999716,
+            "p95CheckMs": 0.041872000000239495
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 1000,
+        "calls": 16,
+        "elapsedMs": 0.7536658000000898,
+        "p95CheckMs": 0.08730459999997038,
+        "solvesPerSecond": 1326.848053871996,
+        "runs": [
+          {
+            "answer": 1000,
+            "calls": 16,
+            "elapsedMs": 0.688028999999915,
+            "p95CheckMs": 0.06531299999960538
+          },
+          {
+            "answer": 1000,
+            "calls": 16,
+            "elapsedMs": 0.737072000000353,
+            "p95CheckMs": 0.06868000000031316
+          },
+          {
+            "answer": 1000,
+            "calls": 16,
+            "elapsedMs": 0.8433019999997668,
+            "p95CheckMs": 0.160577000000103
+          },
+          {
+            "answer": 1000,
+            "calls": 16,
+            "elapsedMs": 0.7377360000000408,
+            "p95CheckMs": 0.05023399999981848
+          },
+          {
+            "answer": 1000,
+            "calls": 16,
+            "elapsedMs": 0.7621900000003734,
+            "p95CheckMs": 0.09171900000001187
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 1001,
+      "speedup": 32.430335567830014
+    },
+    {
+      "rangeSize": 100000,
+      "fraction": 0.5,
+      "boundary": "50%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 50000,
+      "target": 50000,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 50000,
+        "calls": 50001,
+        "elapsedMs": 1728.0278196,
+        "p95CheckMs": 0.06477099999992789,
+        "solvesPerSecond": 0.5786943871259421,
+        "runs": [
+          {
+            "answer": 50000,
+            "calls": 50001,
+            "elapsedMs": 1463.106077,
+            "p95CheckMs": 0.06913900000017748
+          },
+          {
+            "answer": 50000,
+            "calls": 50001,
+            "elapsedMs": 2937.9721310000004,
+            "p95CheckMs": 0.09620100000029197
+          },
+          {
+            "answer": 50000,
+            "calls": 50001,
+            "elapsedMs": 1502.89408,
+            "p95CheckMs": 0.052145999999993364
+          },
+          {
+            "answer": 50000,
+            "calls": 50001,
+            "elapsedMs": 1261.478047999999,
+            "p95CheckMs": 0.0466839999990043
+          },
+          {
+            "answer": 50000,
+            "calls": 50001,
+            "elapsedMs": 1474.6887619999998,
+            "p95CheckMs": 0.059685000000172295
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 50000,
+        "calls": 16,
+        "elapsedMs": 1.0110696000000643,
+        "p95CheckMs": 0.2659452000001693,
+        "solvesPerSecond": 989.0515944697936,
+        "runs": [
+          {
+            "answer": 50000,
+            "calls": 16,
+            "elapsedMs": 0.6688639999997577,
+            "p95CheckMs": 0.058167000000139524
+          },
+          {
+            "answer": 50000,
+            "calls": 16,
+            "elapsedMs": 1.8917469999996683,
+            "p95CheckMs": 0.8072830000000977
+          },
+          {
+            "answer": 50000,
+            "calls": 16,
+            "elapsedMs": 0.9290230000005977,
+            "p95CheckMs": 0.27667400000063935
+          },
+          {
+            "answer": 50000,
+            "calls": 16,
+            "elapsedMs": 0.777009999999791,
+            "p95CheckMs": 0.06698499999947671
+          },
+          {
+            "answer": 50000,
+            "calls": 16,
+            "elapsedMs": 0.7887040000005072,
+            "p95CheckMs": 0.12061700000049314
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 50001,
+      "speedup": 1709.1086702635407
+    },
+    {
+      "rangeSize": 100000,
+      "fraction": 0.99,
+      "boundary": "99%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 50000,
+      "target": 99000,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 99000,
+        "calls": 99001,
+        "elapsedMs": 3325.9741068000017,
+        "p95CheckMs": 0.05732979999993404,
+        "solvesPerSecond": 0.3006637958953095,
+        "runs": [
+          {
+            "answer": 99000,
+            "calls": 99001,
+            "elapsedMs": 2523.3002020000004,
+            "p95CheckMs": 0.04587799999899289
+          },
+          {
+            "answer": 99000,
+            "calls": 99001,
+            "elapsedMs": 2525.324214,
+            "p95CheckMs": 0.052440999999816995
+          },
+          {
+            "answer": 99000,
+            "calls": 99001,
+            "elapsedMs": 2898.0877210000035,
+            "p95CheckMs": 0.050832000000809785
+          },
+          {
+            "answer": 99000,
+            "calls": 99001,
+            "elapsedMs": 3731.5255910000014,
+            "p95CheckMs": 0.06402800000068964
+          },
+          {
+            "answer": 99000,
+            "calls": 99001,
+            "elapsedMs": 4951.632806000001,
+            "p95CheckMs": 0.07346999999936088
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 99000,
+        "calls": 17,
+        "elapsedMs": 0.9614009999986592,
+        "p95CheckMs": 0.2264713999997184,
+        "solvesPerSecond": 1040.1486996595536,
+        "runs": [
+          {
+            "answer": 99000,
+            "calls": 17,
+            "elapsedMs": 0.6546299999990879,
+            "p95CheckMs": 0.04063099999984843
+          },
+          {
+            "answer": 99000,
+            "calls": 17,
+            "elapsedMs": 0.779951999997138,
+            "p95CheckMs": 0.12169899999935296
+          },
+          {
+            "answer": 99000,
+            "calls": 17,
+            "elapsedMs": 0.889882999999827,
+            "p95CheckMs": 0.12868000000162283
+          },
+          {
+            "answer": 99000,
+            "calls": 17,
+            "elapsedMs": 1.0980749999980617,
+            "p95CheckMs": 0.4331689999999071
+          },
+          {
+            "answer": 99000,
+            "calls": 17,
+            "elapsedMs": 1.3844649999991816,
+            "p95CheckMs": 0.40817799999786075
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 99001,
+      "speedup": 3459.507642289367
+    },
+    {
+      "rangeSize": 1000000,
+      "fraction": 0.01,
+      "boundary": "1%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 10001,
+      "target": 10000,
+      "linear": {
+        "status": "SKIPPED",
+        "reason": "As specified, linear search is omitted for hi > 100,000.",
+        "completedRuns": 0,
+        "answer": null,
+        "calls": null,
+        "elapsedMs": null,
+        "p95CheckMs": null,
+        "solvesPerSecond": null,
+        "runs": []
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10000,
+        "calls": 20,
+        "elapsedMs": 2.2723711999984517,
+        "p95CheckMs": 0.35487859999993815,
+        "solvesPerSecond": 440.0689464822831,
+        "runs": [
+          {
+            "answer": 10000,
+            "calls": 20,
+            "elapsedMs": 3.732418999999936,
+            "p95CheckMs": 0.9385650000003807
+          },
+          {
+            "answer": 10000,
+            "calls": 20,
+            "elapsedMs": 1.8190819999981613,
+            "p95CheckMs": 0.20164799999838579
+          },
+          {
+            "answer": 10000,
+            "calls": 20,
+            "elapsedMs": 2.354972999997699,
+            "p95CheckMs": 0.49013600000034785
+          },
+          {
+            "answer": 10000,
+            "calls": 20,
+            "elapsedMs": 2.3725349999986065,
+            "p95CheckMs": 0.06933700000081444
+          },
+          {
+            "answer": 10000,
+            "calls": 20,
+            "elapsedMs": 1.0828469999978552,
+            "p95CheckMs": 0.07470699999976205
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 10001,
+      "speedup": null
+    },
+    {
+      "rangeSize": 1000000,
+      "fraction": 0.5,
+      "boundary": "50%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 50000,
+      "target": 500000,
+      "linear": {
+        "status": "SKIPPED",
+        "reason": "As specified, linear search is omitted for hi > 100,000.",
+        "completedRuns": 0,
+        "answer": null,
+        "calls": null,
+        "elapsedMs": null,
+        "p95CheckMs": null,
+        "solvesPerSecond": null,
+        "runs": []
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500000,
+        "calls": 19,
+        "elapsedMs": 1.2607307999991462,
+        "p95CheckMs": 0.4238444000002346,
+        "solvesPerSecond": 793.1907430203794,
+        "runs": [
+          {
+            "answer": 500000,
+            "calls": 19,
+            "elapsedMs": 1.4636939999982133,
+            "p95CheckMs": 0.49132900000040536
+          },
+          {
+            "answer": 500000,
+            "calls": 19,
+            "elapsedMs": 1.949384999999893,
+            "p95CheckMs": 1.153135000000475
+          },
+          {
+            "answer": 500000,
+            "calls": 19,
+            "elapsedMs": 0.9175169999980426,
+            "p95CheckMs": 0.13098700000045937
+          },
+          {
+            "answer": 500000,
+            "calls": 19,
+            "elapsedMs": 0.9382729999997537,
+            "p95CheckMs": 0.10419499999989057
+          },
+          {
+            "answer": 500000,
+            "calls": 19,
+            "elapsedMs": 1.0347849999998289,
+            "p95CheckMs": 0.23957599999994272
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 500001,
+      "speedup": null
+    },
+    {
+      "rangeSize": 1000000,
+      "fraction": 0.99,
+      "boundary": "99%",
+      "k": 2,
+      "n": 50000,
+      "distinctOffsets": 50000,
+      "target": 990000,
+      "linear": {
+        "status": "SKIPPED",
+        "reason": "As specified, linear search is omitted for hi > 100,000.",
+        "completedRuns": 0,
+        "answer": null,
+        "calls": null,
+        "elapsedMs": null,
+        "p95CheckMs": null,
+        "solvesPerSecond": null,
+        "runs": []
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990000,
+        "calls": 20,
+        "elapsedMs": 2.2219318000003114,
+        "p95CheckMs": 0.27431259999939356,
+        "solvesPerSecond": 450.0588181868858,
+        "runs": [
+          {
+            "answer": 990000,
+            "calls": 20,
+            "elapsedMs": 2.072838000000047,
+            "p95CheckMs": 0.16543900000033318
+          },
+          {
+            "answer": 990000,
+            "calls": 20,
+            "elapsedMs": 1.0521709999993618,
+            "p95CheckMs": 0.15131599999949685
+          },
+          {
+            "answer": 990000,
+            "calls": 20,
+            "elapsedMs": 1.1958819999999832,
+            "p95CheckMs": 0.15245199999844772
+          },
+          {
+            "answer": 990000,
+            "calls": 20,
+            "elapsedMs": 3.37472500000149,
+            "p95CheckMs": 0.17125899999882677
+          },
+          {
+            "answer": 990000,
+            "calls": 20,
+            "elapsedMs": 3.4140430000006745,
+            "p95CheckMs": 0.7310969999998633
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 990001,
+      "speedup": null
+    }
+  ]
+}

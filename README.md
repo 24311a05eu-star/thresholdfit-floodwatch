@@ -1,5 +1,7 @@
 # ThresholdFit — FloodWatch
 
+**Live deployment (Vercel Hobby): [thresholdfit-floodwatch.vercel.app](https://thresholdfit-floodwatch.vercel.app/)**
+
 Exact corridor infrastructure spacing for river monitoring sensors. A planning team supplies the approved locations (integer distance along a corridor) and a fixed sensor budget K. The tool chooses K locations that maximise the minimum distance between adjacent selected sensors.
 
 ![Placement planner running with the assigned sample](docs/planner.jpg)
@@ -67,7 +69,7 @@ Edge cases: invalid or duplicate sites, negative/fractional positions, fewer tha
 
 ## REST API
 
-All JSON endpoints are implemented in `src/api.js`, with the Node HTTP adapter in `src/server.js` and a generated Worker adapter for hosting.
+All JSON endpoints are implemented in `src/api.js`, with the Node HTTP adapter in `src/server.js` a generated Worker adapter, and Vercel serverless functions in `api/` for independent hosting.
 
 | Method / route | Description |
 |---|---|
@@ -109,19 +111,52 @@ All records (including p95, solves/sec, environment, raw five-run samples) are i
 
 ![Benchmark dashboard running](docs/benchmarks.jpg)
 
+## Additional prescribed benchmark (K = 2)
+
+To match the original Step 4 exactly, this independent experiment uses 50,000 generated entries, K=2, ranges of 1,000 / 10,000 / 100,000 / 1,000,000, and 1%, 50%, 99% optimum boundaries. It uses the same greedy feasibility and binary/linear search engine as the original comparison. Five measured repetitions per applicable method; three warm-up pairs excluded.
+
+The supplied rounded coordinate formula intentionally creates duplicates when the interval is short. These are **50,000 generated entries**, not necessarily 50,000 distinct candidate sites (the raw data gives distinct counts). The live API still requires distinct sites. For K=2 and positive integer spacing, the endpoint distance is the exact answer, and repeated offsets cannot change it. This is synthetic test data, not surveyed river measurements.
+
+| Range | Boundary | Optimal gap | Linear checks | Binary checks | Linear mean ms | Binary mean ms |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1,000 | 1% | 10 | 11 | 10 | 0.607 | 0.798 |
+| 1,000 | 50% | 500 | 501 | 9 | 30.681 | 1.059 |
+| 1,000 | 99% | 990 | 991 | 10 | 56.456 | 1.194 |
+| 10,000 | 1% | 100 | 101 | 14 | 5.114 | 1.441 |
+| 10,000 | 50% | 5,000 | 5,001 | 13 | 172.740 | 0.714 |
+| 10,000 | 99% | 9,900 | 9,901 | 14 | 372.460 | 0.918 |
+| 100,000 | 1% | 1,000 | 1,001 | 16 | 24.442 | 0.754 |
+| 100,000 | 50% | 50,000 | 50,001 | 16 | 1728.028 | 1.011 |
+| 100,000 | 99% | 99,000 | 99,001 | 17 | 3325.974 | 0.961 |
+| 1,000,000 | 1% | 10,000 | Skipped | 20 | — | 2.272 |
+| 1,000,000 | 50% | 500,000 | Skipped | 19 | — | 1.261 |
+| 1,000,000 | 99% | 990,000 | Skipped | 20 | — | 2.222 |
+
+Linear search is skipped for 1,000,000 exactly as prescribed; no complete linear runtime or speedup is claimed for those rows. In the small 1% case linear may be slightly faster despite more calls. Timings depend on machine and instrumentation.
+
+![Additional exact prescribed workload: feasibility calls and elapsed time against range size](benchmarks/prescribed-comparison.png)
+
+Raw measured five-run samples and metadata: [prescribed-results.json](benchmarks/prescribed-results.json) and [prescribed-results.csv](benchmarks/prescribed-results.csv). Reproduce with `node scripts/benchmark-prescribed.js` and regenerate the chart with `python scripts/plot-prescribed.py`. The original website dashboard retains the separate 50,000-distinct-candidate benchmark.
+
 ## Repository map
 
 - `src/engine.js` – pure algorithm, shared predicate and timing instrumentation
 - `test/engine.test.js` – independent combination-enumeration oracle + 300 randomised cases; monotonicity and edge case tests
 - `src/api.js`, `src/server.js`, `test/api.test.js` – API and actual HTTP integration tests
-- `scripts/benchmark.js`, `benchmarks/` – deterministic benchmark generator, data and graphs
+- `scripts/benchmark.js`, `benchmarks/` – original deterministic benchmark, data and graphs
+- `scripts/benchmark-prescribed.js` – the additional exact prescribed K=2 benchmark
+- `scripts/plot-prescribed.py` – chart generation for the additional experiment
+- `api/`, `src/vercel-handler.js`, `vercel.json` – deployment adapters and settings
 - `public/` – responsive vanilla JS interface and CSV support
 - `scripts/build-worker.js` – same-engine Worker bundle, not a rewritten algorithm
-- `docs/interview.md` – algorithm defence and interview preparation
+- `docs/interview.md` and `docs/EVALUATOR-GUIDE.md` – algorithm defence and interview preparation
+- [`docs/live-demo.mp4`](docs/live-demo.mp4) – two-minute continuous, captioned live-browser demonstration using the identical local Node backend; the Vercel production site was verified separately
 - `docs/demo-walkthrough.mp4` – backup video assembled from actual browser screenshots showing both views. This is a screenshot-based walkthrough, not continuous screen recording. An optional `scripts/demo.py` can produce a continuous test recording with Python Playwright and Chromium available.
 - `.github/workflows/ci.yml` – automated Node tests and Worker validation on push
 
 ## Deployment
+
+**Production:** [ThresholdFit — FloodWatch](https://thresholdfit-floodwatch.vercel.app/). Vercel Hobby uses Node functions under `api/` with the same algorithm and API handler. `vercel.json` runs `node --test` and serves the `public/` directory. All eight automated test groups passed on Vercel. The homepage, health, compare and benchmark endpoints were also verified without authentication on 27 December 2026.
 
 The Node server is directly deployable to a Node-compatible free-tier host, subject to account/plan availability. It listens on the provider-supplied PORT. The Dockerfile also supports container hosting. See [submission and GitHub steps](docs/SUBMISSION.md). The optional Site adapter builds with `npm run build` and is locally validated using `npm run validate:worker`; the Site hosting manifest belongs to the associated private hosted project.
 
