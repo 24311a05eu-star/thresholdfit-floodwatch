@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import health from '../api/health.js';
+import compare from '../api/compare.js';
+import optimize from '../api/optimize.js';
+import feasible from '../api/feasible.js';
+import benchmarks from '../api/benchmarks.js';
+const example={positions:[0,2,5,9,14,20],k:3};
+const req=(path,body)=>new Request('https://example.test/api/'+path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+test('Vercel adapters: same API, placements and recorded benchmarks',async()=>{
+  let r=await health.fetch(req('health'));
+  assert.deepEqual(await r.json(),{ok:true});
+  r=await compare.fetch(req('compare',example));
+  assert.equal(r.status,200);
+  let result=await r.json();
+  assert.equal(result.binary.answer,9);
+  assert.deepEqual(result.binary.selected,[0,9,20]);
+  assert.equal(result.agreement,true);
+  r=await optimize.fetch(req('optimize',example));
+  assert.equal((await r.json()).binary.answer,9);
+  r=await feasible.fetch(req('feasible',{...example,distance:10}));
+  assert.equal((await r.json()).feasible,false);
+  r=await benchmarks.fetch(req('benchmarks'));
+  assert.equal((await r.json()).rows.length,12);
+});
+test('Vercel adapters: malformed and oversize requests rejected',async()=>{
+  let r=await compare.fetch(req('compare',{...example,k:7}));
+  assert.equal(r.status,400);
+  r=await compare.fetch(new Request('https://example.test/api/compare',{method:'POST',body:'invalid json'}));
+  assert.equal(r.status,400);
+  r=await compare.fetch(new Request('https://example.test/api/compare',{method:'POST',body:'x'.repeat(2_000_001)}));
+  assert.equal(r.status,413);
+});
