@@ -1,43 +1,31 @@
 # Submission / publish checklist
 
-The project source, API, tests, 50,000-position benchmark data and graphs, README, screenshots, backup screenshot-based video walkthrough, and interview notes are included. The build uses no runtime dependencies. Git history records the actual build milestones.
+**Deployed website:** https://thresholdfit-floodwatch.vercel.app/  
+**Public GitHub repository:** https://github.com/24311a05eu-star/thresholdfit-floodwatch
 
-## GitHub repository
+Use these exact links in the submission form. The production site is deployed on Vercel Hobby, not ChatGPT Sites or Render. The GitHub main branch contains the Vercel serverless adapters. All eight tests passed in the Vercel production build; on 27 December 2026 the homepage, /api/health, /api/compare and /api/benchmarks were additionally checked in an unauthenticated HTTP session, including the sample optimal answer 9 and selected sites 0, 9, 20.
 
-If you received the Git bundle (thresholdfit.bundle), download it to your computer and clone it:
-```bash
-git clone thresholdfit.bundle thresholdfit
-cd thresholdfit
-git log --oneline
-npm test
-npm start
-```
+## Benchmark evidence
 
-The bundle preserves all authored incremental commits. If instead you extracted a source ZIP with a .git folder, simply enter that folder. To publish under your own GitHub account, authenticate using GitHub CLI on your computer (do not paste credentials into chat):
-```bash
-gh auth login
-git remote remove origin
-gh repo create thresholdfit-floodwatch --private --source=. --remote=origin --push
-```
-Use public visibility only if your course requires it and you're comfortable sharing the repository. If you prefer browser + Git, create an empty remote on your own GitHub account, add its exact URL and push main.
-
-## Deploy
-1. Push the repository to GitHub.
-2. Choose a Node-capable hosting service that currently offers an eligible free plan.
-3. Connect the repository, set the start command to `npm start`, let the service use its PORT environment variable (or use the supplied Dockerfile).
-4. Open the deployed URL, try the default example and then change the sensor count to 5. Verify the benchmarks tab and CSV export. Share the live URL with evaluators only after verifying the intended access settings.
-5. Add the deployed URL to the README.
-
-For a local demo, open http://localhost:3000 after `npm start`. The backup video at docs/demo-walkthrough.mp4 is an actual-browser screenshot walkthrough. For a continuous browser recording, run `python scripts/demo.py http://localhost:3000` on a computer with Python Playwright, installed Chromium and ffmpeg (set CHROME_PATH if using a custom executable), or use your computer's screen recording shortcut during the live demo. Record a short voice explanation if required.
+- Original measurement: [JSON](../benchmarks/results.json), [CSV](../benchmarks/results.csv), [graph](../benchmarks/comparison.png). Uses 50,000 distinct sites; full-range linear is capped when necessary.
+- Prescribed additional measurement: [JSON](../benchmarks/prescribed-results.json), [CSV](../benchmarks/prescribed-results.csv), [graph](../benchmarks/prescribed-comparison.png). Exact M=50,000, K=2, ranges 1K/10K/100K/1M, 1%/50%/99% boundaries, five measured runs per eligible method. Rounded duplicate entries are retained as prescribed; linear is skipped at 1M. Both experiments are synthetic, not real river data.
 
 ## Final evaluation
-- [x] Exact core algorithm and naive baseline
-- [x] Independent unit, differential and monotonicity tests
-- [x] Tested REST API
-- [x] Measured 5-repeat, 50,000-site benchmarks with cap disclosure
-- [x] Graphs, functionality, README, screenshots, Git history
-- [x] Backup screenshot walkthrough and recording script
-- [ ] Continuous screen recording if course requires one
-- [ ] GitHub upload using your authenticated account; verify live repository
-- [ ] Verify public evaluation deployment and share URL
-- [ ] Team members understand algorithm and defend all design decisions
+
+- [x] Exact core algorithm and naive baseline using a shared predicate
+- [x] Independent unit, differential, monotonicity and API tests (8 groups, 300 brute-force cases)
+- [x] Working REST API and responsive UI with input validation, sensor layout, trace and charts
+- [x] Original benchmark with cap disclosure
+- [x] Additional exact prescribed benchmark, raw data, CSV and graph
+- [x] README with setup, complexity proof, measured results, screenshots and limitations
+- [x] Public GitHub repository, incremental commits and source
+- [x] Independent Vercel deployment and unauthenticated HTTP verification
+- [x] README production link
+- [x] Two-minute captioned continuous browser walkthrough: [live-demo.mp4](live-demo.mp4) recorded using the identical local Node backend; production tested separately
+- [x] Evaluator guide and practice questions: [EVALUATOR-GUIDE.md](EVALUATOR-GUIDE.md)
+- [ ] Team members personally rehearse demo and understand the algorithm; cannot be verified by automation
+- [ ] Submit required form by the evaluator's deadline
+
+Note: the project uses vanilla JavaScript and native Node.js/Vercel Functions, not the illustrative React/Express/Render stack. If the instructor requires those exact technologies rather than equivalent functionality, confirm the substitution is permitted.
+
+The earlier short screenshot-based backup remains available at [demo-walkthrough.mp4](demo-walkthrough.mp4); use the longer continuous recording for submission.

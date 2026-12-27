@@ -34,7 +34,7 @@ Open http://localhost:3000. To stop the server press Ctrl+C. If port 3000 is alr
 
 Repository: https://github.com/24311a05eu-star/thresholdfit-floodwatch
 
-Log into the GitHub account that owns the repository. Click Code → Download ZIP to download the current source, or copy its link when asked for your repository. It is currently private: evaluators will need access; invite them as collaborators only if authorized, or change visibility only if your course requires that and you agree.
+Log into the GitHub account that owns the repository. Click Code → Download ZIP to download the current source, or copy its link when asked for your repository. The repository is publicly accessible as confirmed on 27 December 2026; share the repository link with your evaluator.
 
 If you want to change code and preserve commit history, install Git and run in a folder outside the downloaded ZIP:
 
@@ -54,11 +54,11 @@ git push
 
 Before your first commit, set user.name and user.email in Git using your GitHub account details. GitHub may ask you to sign in. Never share credentials or tokens.
 
-## 4. Hosted website
+## 4. Hosted website — Vercel (free Hobby plan)
 
-https://thresholdfit-floodwatch.largemesa512.chatgpt.site
+https://thresholdfit-floodwatch.vercel.app/
 
-The project has an existing publication with restricted access. Open it in your signed-in browser; do not assume evaluators can access it. Confirm sharing before submitting the public demonstration link. For an alternative host such as Render, choose a Node Web Service connected to your GitHub repo, use `npm start` as the start command, and verify the deployed URL. The application has no runtime dependencies. See docs/SUBMISSION.md for the deployment checklist.
+This independent production deployment is ready. The homepage and all three API endpoints (health, compare, benchmarks) were verified without browser cookies or an authenticated session on 27 December 2026. Vercel deployed the main branch using the tested serverless adapters. No paid service or card details were added by the assistant.
 
 ## 5. What to explain in your demo
 
@@ -72,4 +72,4 @@ The project has an existing publication with restricted access. Open it in your 
 
 To rerun actual benchmarks: open the project terminal and use `node scripts/benchmark.js`. It writes results.json and results.csv in benchmarks/. A rerun may produce different timings; update the README and graph before reporting the new numbers. To regenerate the standalone demo with the updated numbers run `node scripts/build-offline.js`.
 
-Read docs/interview.md for more questions, and open docs/demo-walkthrough.mp4 to see the original screenshot-based walkthrough.
+Read docs/EVALUATOR-GUIDE.md for the full project explanation, presentation script and viva questions. Open docs/live-demo.mp4 for the two-minute continuous browser walkthrough (using the local backend); the existing docs/demo-walkthrough.mp4 is the original short screenshot-based walkthrough.
