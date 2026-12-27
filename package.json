@@ -1,0 +1,9 @@
+{
+  "name": "thresholdfit-floodwatch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Exact max-min corridor sensor spacing with instrumented monotonic search",
+  "engines": {"node": ">=20"},
+  "scripts": {"start": "node src/server.js", "test":"node --test", "benchmark":"node scripts/benchmark.js"}
+}
