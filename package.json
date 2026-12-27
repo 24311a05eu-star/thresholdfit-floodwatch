@@ -4,6 +4,15 @@
   "private": true,
   "type": "module",
   "description": "Exact max-min corridor sensor spacing with instrumented monotonic search",
-  "engines": {"node": ">=20"},
-  "scripts": {"start": "node src/server.js", "test":"node --test", "benchmark":"node scripts/benchmark.js"}
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "benchmark": "node scripts/benchmark.js",
+    "dev": "node src/server.js",
+    "build": "node scripts/build-worker.js",
+    "validate:worker": "node scripts/validate-worker.js"
+  }
 }
