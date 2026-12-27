@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ThresholdFit FloodWatch — exact corridor sensor placement and measured algorithm benchmarks.">
+<title>ThresholdFit · FloodWatch</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+ <div class="brand"><span class="brandmark" aria-hidden="true">≈</span><div>ThresholdFit <small>FLOODWATCH</small></div></div>
+ <nav aria-label="Main navigation"><button class="nav active" data-tab="planner" aria-selected="true">Placement planner</button><button class="nav" data-tab="benchmark" aria-selected="false">Benchmarks</button></nav>
+ <span class="system"><i></i><span id="apiStatus">Connecting</span></span>
+</header>
+<main>
+<section id="planner">
+<div class="hero"><div><span class="eyebrow">RIVER CORRIDOR PLANNING</span><h1>Make every placement count.</h1><p>Find the largest guaranteed spacing for a fixed number of river monitoring sensors, using approved candidate sites.</p></div><div class="hero-note"><span>CORE ALGORITHM</span><strong>Binary search on answer</strong><small>Exact optimum · Greedy feasibility</small></div></div>
+<div class="workspace">
+ <aside class="panel input-panel">
+  <div class="panelhead"><h2>Configuration</h2><button id="reset" class="textbtn">Reset example</button></div>
+  <form id="plannerForm">
+   <label for="positions">Candidate positions</label>
+   <textarea id="positions" rows="5" required spellcheck="false">0, 2, 5, 9, 14, 20</textarea>
+   <div class="under"><span id="count">6 candidate sites</span><span>Integer offsets</span></div>
+   <label class="upload"><input type="file" id="upload" accept=".csv,.txt,text/csv,text/plain"><span>↥</span> Import CSV / TXT</label>
+   <a class="sample" href="/sample.csv" download>Download sample CSV</a>
+   <div class="split"><div><label for="sensorCount">Sensors to install</label><input id="sensorCount" type="number" min="2" step="1" value="3" required></div><div><label for="unit">Distance unit</label><select id="unit"><option value="km">Kilometres (km)</option><option value="m">Metres (m)</option></select></div></div>
+   <div class="hint"><strong>Planning model</strong><br>Choose K distinct sites. Maximise their closest adjacent separation.</div>
+   <button class="primary" type="submit" id="run">Optimise placement</button>
+   <p id="error" role="alert"></p>
+  </form>
+ </aside>
+ <div class="results">
+  <div class="metric-grid">
+   <div class="metric mainmetric"><span>Optimal minimum spacing</span><strong id="spacing">—</strong><small>Largest feasible distance</small></div>
+   <div class="metric"><span>Selected sensors</span><strong id="selectedCount">—</strong><small id="candidateSummary">Awaiting calculation</small></div>
+   <div class="metric"><span>Feasibility evaluations</span><strong id="checks">—</strong><small>Binary search</small></div>
+  </div>
+  <article class="panel corridor">
+   <div class="panelhead"><div><h2>Corridor layout</h2><p>Distance along the river · schematic, not a geographic map</p></div><span id="resultStatus" class="pill">Ready</span></div>
+   <canvas id="river" aria-label="Diagram of selected and candidate locations along a river" role="img"></canvas>
+   <div class="legend"><span><i class="dot green"></i>Selected sensor</span><span><i class="dot gray"></i>Candidate site</span><span id="spanLabel"></span></div>
+  </article>
+  <article class="panel selection">
+   <div class="panelhead"><div><h2>Selected sites</h2><p>Greedy placement at the optimal distance</p></div><button class="outline" id="export" disabled>Export CSV</button></div>
+   <div id="sites" class="sites"><p>Run the optimiser to see your placement.</p></div>
+  </article>
+ </div>
+</div>
+<div class="below">
+ <article class="panel"><div class="panelhead"><div><h2>Algorithm comparison</h2><p>Same input and feasibility predicate</p></div></div>
+ <div class="compare" id="compare"><p>Run the optimiser to compare both methods.</p></div><p class="subtle" id="comparisonNote"></p></article>
+ <article class="panel trace"><div class="panelhead"><div><h2>Binary search trace</h2><p>How the search interval narrowed</p></div></div>
+ <div class="scroll"><table><thead><tr><th>LO</th><th>MID</th><th>HI</th><th>Feasible?</th></tr></thead><tbody id="trace"><tr><td colspan="4">Awaiting calculation</td></tr></tbody></table></div></article>
+</div>
+<p class="disclaimer">FloodWatch optimises separation only, not water-level prediction, hazard coverage, or actual sensor performance. Candidate sites must be independently approved.</p>
+</section>
+<section id="benchmark" hidden>
+ <div class="hero smallhero"><div><span class="eyebrow">PERFORMANCE LAB</span><h1>Measure, don't just claim.</h1><p>Actual five-run comparisons over 50,000 candidate positions and a million-value search interval.</p></div><div class="hero-note"><span>REPRODUCIBLE RESULTS</span><strong>3 target boundaries</strong><small>1% · 50% · 99%</small></div></div>
+ <div class="metric-grid benchmark-metrics"><div class="metric mainmetric"><span>Workload per case</span><strong>50,000</strong><small>Distinct candidate positions</small></div><div class="metric"><span>Full search range</span><strong>1M</strong><small>1 through 1,000,000</small></div><div class="metric"><span>Repeats</span><strong>5</strong><small>8 excluded warm-up runs</small></div></div>
+ <article class="panel benchmark-card"><div class="panelhead"><div><h2>Scaling comparison</h2><p>Measured means · logarithmic axes</p></div><div class="seg"><button data-case="1%" class="case active">1%</button><button data-case="50%" class="case">50%</button><button data-case="99%" class="case">99%</button></div></div>
+ <div class="legend"><span><i class="dot orange"></i>Linear probing</span><span><i class="dot green"></i>Binary search</span><span>× Capped attempt</span></div>
+ <div class="charts"><div><h3>Feasibility calls</h3><canvas id="callsChart" role="img" aria-label="Feasibility calls by search interval size"></canvas></div><div><h3>Search time (ms)</h3><canvas id="timeChart" role="img" aria-label="Measured search time by search interval size"></canvas></div></div>
+ <p class="subtle">Smaller windows contain the exact boundary; the full-range linear scan stops after at most 12,000 checks. Capped runs are not completed solves or speedups.</p></article>
+ <article class="panel"><div class="panelhead"><div><h2>Measured results</h2><p>Full range and completed smaller-range comparisons</p></div><button id="benchExport" class="outline">Export results</button></div>
+ <div class="scroll"><table class="bench-table"><thead><tr><th>Boundary</th><th>Range size</th><th>Method</th><th>Status</th><th>Calls</th><th>Mean ms</th><th>p95 check ms</th><th>Solves/s</th></tr></thead><tbody id="benchTable"><tr><td colspan="8">Loading measured data…</td></tr></tbody></table></div></article>
+ <article class="panel method"><h2>Methodology</h2><p id="methodology">Loading…</p><p id="environment" class="subtle"></p></article>
+</section>
+</main>
+<footer>ThresholdFit / FloodWatch <span>Exact algorithm · Reproducible benchmarks</span></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
