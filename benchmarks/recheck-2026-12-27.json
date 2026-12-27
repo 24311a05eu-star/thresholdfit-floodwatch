@@ -1,0 +1,1538 @@
+{
+  "generatedAt": "2026-12-27T10:24:23.849Z",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logicalCpus": 9,
+    "memoryBytes": 10451398656
+  },
+  "methodology": {
+    "repeats": 5,
+    "fullRange": 1000000,
+    "linearCap": 12000,
+    "positions": 50000,
+    "rangeSizes": [
+      100,
+      500,
+      2000,
+      1000000
+    ],
+    "notes": "Same sorted positions and predicate for both methods; 8 warm-up runs per case; 5 measured solves, alternating method order; elapsed includes search and per-call timing, excludes sorting, reconstruction, and p95 calculation. p95 is the mean of each run’s nearest-rank p95. Throughput is 1000/mean solve ms for completed runs only. Full-range naive attempts cap at 12,000 feasibility calls. Smaller windows contain the known exact boundary and finish without a cap."
+  },
+  "rows": [
+    {
+      "case": "1%",
+      "target": 10000,
+      "k": 6,
+      "n": 50000,
+      "lo": 10000,
+      "hi": 10099,
+      "rangeSize": 100,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10000,
+        "partialLowerBound": null,
+        "calls": 2,
+        "elapsedMs": 0.175914999999992,
+        "p95CheckMs": 0.09518640000000005,
+        "solvesPerSecond": 5684.563567632354,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 2,
+            "elapsedMs": 0.16735699999998133,
+            "p95CheckMs": 0.09172199999997588,
+            "solvesPerSecond": 5975.2505123783985
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 2,
+            "elapsedMs": 0.15156999999999243,
+            "p95CheckMs": 0.07544100000001208,
+            "solvesPerSecond": 6597.611664577752
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 2,
+            "elapsedMs": 0.15154699999999366,
+            "p95CheckMs": 0.07547200000001908,
+            "solvesPerSecond": 6598.612971553655
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 2,
+            "elapsedMs": 0.18028599999999528,
+            "p95CheckMs": 0.10865300000000389,
+            "solvesPerSecond": 5546.742398189688
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 2,
+            "elapsedMs": 0.22881499999999733,
+            "p95CheckMs": 0.12464399999998932,
+            "solvesPerSecond": 4370.3428533969
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10000,
+        "partialLowerBound": null,
+        "calls": 7,
+        "elapsedMs": 0.8192446000000018,
+        "p95CheckMs": 0.3460129999999936,
+        "solvesPerSecond": 1220.6366694391368,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 0.6293159999999887,
+            "p95CheckMs": 0.13464399999998022,
+            "solvesPerSecond": 1589.0268164165825
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 0.5478889999999978,
+            "p95CheckMs": 0.0927859999999896,
+            "solvesPerSecond": 1825.187218578953
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 1.7082060000000183,
+            "p95CheckMs": 1.1324120000000164,
+            "solvesPerSecond": 585.4094880828128
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 0.7401610000000005,
+            "p95CheckMs": 0.2806239999999889,
+            "solvesPerSecond": 1351.0574050780833
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 0.4706510000000037,
+            "p95CheckMs": 0.08959899999999266,
+            "solvesPerSecond": 2124.716615921335
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 2,
+      "callReduction": 0.2857142857142857,
+      "speedup": 0.21472829970437599
+    },
+    {
+      "case": "1%",
+      "target": 10000,
+      "k": 6,
+      "n": 50000,
+      "lo": 9996,
+      "hi": 10495,
+      "rangeSize": 500,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10000,
+        "partialLowerBound": null,
+        "calls": 6,
+        "elapsedMs": 0.2632173999999964,
+        "p95CheckMs": 0.04768020000000206,
+        "solvesPerSecond": 3799.1409382510947,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.25615099999998847,
+            "p95CheckMs": 0.0423099999999863,
+            "solvesPerSecond": 3903.947281096092
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.27896100000000956,
+            "p95CheckMs": 0.05041300000002025,
+            "solvesPerSecond": 3584.7304820385853
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.25825499999999124,
+            "p95CheckMs": 0.04648199999999747,
+            "solvesPerSecond": 3872.1418752784416
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.26907399999998916,
+            "p95CheckMs": 0.05713199999999574,
+            "solvesPerSecond": 3716.4497498830815
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.25364600000000337,
+            "p95CheckMs": 0.04206400000001054,
+            "solvesPerSecond": 3942.502542914088
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10000,
+        "partialLowerBound": null,
+        "calls": 9,
+        "elapsedMs": 0.8220368000000065,
+        "p95CheckMs": 0.46854419999999664,
+        "solvesPerSecond": 1216.4905512745806,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 2.3953300000000013,
+            "p95CheckMs": 2.042306999999994,
+            "solvesPerSecond": 417.47901124270953
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 0.4360810000000015,
+            "p95CheckMs": 0.07482400000000666,
+            "solvesPerSecond": 2293.1519603009456
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 0.38134500000001026,
+            "p95CheckMs": 0.04229799999998818,
+            "solvesPerSecond": 2622.297394747468
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 0.3809370000000172,
+            "p95CheckMs": 0.04209499999998911,
+            "solvesPerSecond": 2625.1059886541734
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 0.516491000000002,
+            "p95CheckMs": 0.14119700000000535,
+            "solvesPerSecond": 1936.142159301897
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 6,
+      "callReduction": 0.6666666666666666,
+      "speedup": 0.32020148003105736
+    },
+    {
+      "case": "1%",
+      "target": 10000,
+      "k": 6,
+      "n": 50000,
+      "lo": 9981,
+      "hi": 11980,
+      "rangeSize": 2000,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10000,
+        "partialLowerBound": null,
+        "calls": 21,
+        "elapsedMs": 1.7392737999999894,
+        "p95CheckMs": 0.148542800000007,
+        "solvesPerSecond": 574.9526037821107,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 21,
+            "elapsedMs": 1.588171999999986,
+            "p95CheckMs": 0.047181999999963864,
+            "solvesPerSecond": 629.6547225363555
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 21,
+            "elapsedMs": 3.8446109999999862,
+            "p95CheckMs": 0.5246210000000247,
+            "solvesPerSecond": 260.10433825424826
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 21,
+            "elapsedMs": 1.3760300000000143,
+            "p95CheckMs": 0.06422700000001669,
+            "solvesPerSecond": 726.7283416785896
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 21,
+            "elapsedMs": 0.8473589999999831,
+            "p95CheckMs": 0.039435000000025866,
+            "solvesPerSecond": 1180.137344384163
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 21,
+            "elapsedMs": 1.0401969999999778,
+            "p95CheckMs": 0.06724900000000389,
+            "solvesPerSecond": 961.3563584590431
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10000,
+        "partialLowerBound": null,
+        "calls": 11,
+        "elapsedMs": 0.9434464000000048,
+        "p95CheckMs": 0.34641739999998433,
+        "solvesPerSecond": 1059.9436279580852,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 1.9232430000000136,
+            "p95CheckMs": 0.8308729999999969,
+            "solvesPerSecond": 519.9550966778472
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 0.4873749999999859,
+            "p95CheckMs": 0.0675899999999956,
+            "solvesPerSecond": 2051.808155937479
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 0.5211490000000367,
+            "p95CheckMs": 0.047285999999985506,
+            "solvesPerSecond": 1918.8370312519635
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 0.8636389999999778,
+            "p95CheckMs": 0.37942499999996926,
+            "solvesPerSecond": 1157.891202226886
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 0.92182600000001,
+            "p95CheckMs": 0.40691299999997455,
+            "solvesPerSecond": 1084.8034227717478
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 21,
+      "callReduction": 1.9090909090909092,
+      "speedup": 1.843532181584434
+    },
+    {
+      "case": "1%",
+      "target": 10000,
+      "k": 6,
+      "n": 50000,
+      "lo": 1,
+      "hi": 1000000,
+      "rangeSize": 1000000,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10000,
+        "partialLowerBound": null,
+        "calls": 10001,
+        "elapsedMs": 362.4287956,
+        "p95CheckMs": 0.05759979999997995,
+        "solvesPerSecond": 2.7591626607496855,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 10001,
+            "elapsedMs": 473.963693,
+            "p95CheckMs": 0.0816499999999678,
+            "solvesPerSecond": 2.1098662508733557
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 10001,
+            "elapsedMs": 341.3496509999999,
+            "p95CheckMs": 0.052835999999956584,
+            "solvesPerSecond": 2.9295474510387014
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 10001,
+            "elapsedMs": 328.2633860000001,
+            "p95CheckMs": 0.05003600000009101,
+            "solvesPerSecond": 3.0463342628166266
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 10001,
+            "elapsedMs": 333.77635699999996,
+            "p95CheckMs": 0.052500000000009095,
+            "solvesPerSecond": 2.996018079255386
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 10001,
+            "elapsedMs": 334.7908910000001,
+            "p95CheckMs": 0.05097699999987526,
+            "solvesPerSecond": 2.9869390920794188
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 10000,
+        "partialLowerBound": null,
+        "calls": 20,
+        "elapsedMs": 3.2813422000000174,
+        "p95CheckMs": 0.5399590000000216,
+        "solvesPerSecond": 304.75334148324873,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 6.335747000000083,
+            "p95CheckMs": 1.404724999999985,
+            "solvesPerSecond": 157.8345852509557
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 4.212035000000014,
+            "p95CheckMs": 0.9214939999999388,
+            "solvesPerSecond": 237.4149312624412
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 1.6700359999999819,
+            "p95CheckMs": 0.0988119999999526,
+            "solvesPerSecond": 598.7894871727381
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 2.539776999999958,
+            "p95CheckMs": 0.10772600000018429,
+            "solvesPerSecond": 393.73535550562764
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 10000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 1.649116000000049,
+            "p95CheckMs": 0.16703800000004776,
+            "solvesPerSecond": 606.3854816762255
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 10001,
+      "callReduction": 500.05,
+      "speedup": 110.45138650884935
+    },
+    {
+      "case": "50%",
+      "target": 500000,
+      "k": 3,
+      "n": 50000,
+      "lo": 499951,
+      "hi": 500050,
+      "rangeSize": 100,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500000,
+        "partialLowerBound": null,
+        "calls": 51,
+        "elapsedMs": 3.5950002000000496,
+        "p95CheckMs": 0.0993637999999919,
+        "solvesPerSecond": 278.16410135387093,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 51,
+            "elapsedMs": 5.643530000000283,
+            "p95CheckMs": 0.12550400000009176,
+            "solvesPerSecond": 177.19406116383715
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 51,
+            "elapsedMs": 2.4270550000001094,
+            "p95CheckMs": 0.08405499999980748,
+            "solvesPerSecond": 412.02197725224806
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 51,
+            "elapsedMs": 5.240417999999863,
+            "p95CheckMs": 0.10232200000018565,
+            "solvesPerSecond": 190.82447239896246
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 51,
+            "elapsedMs": 2.5760730000001786,
+            "p95CheckMs": 0.1253879999999299,
+            "solvesPerSecond": 388.18775710157695
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 51,
+            "elapsedMs": 2.0879249999998137,
+            "p95CheckMs": 0.0595499999999447,
+            "solvesPerSecond": 478.94440652805497
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500000,
+        "partialLowerBound": null,
+        "calls": 6,
+        "elapsedMs": 0.5020817999999962,
+        "p95CheckMs": 0.17855959999988044,
+        "solvesPerSecond": 1991.70732737177,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.40849000000025626,
+            "p95CheckMs": 0.09051799999997456,
+            "solvesPerSecond": 2448.0403437033287
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.37823900000012145,
+            "p95CheckMs": 0.06282599999985905,
+            "solvesPerSecond": 2643.831016895875
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.810682999999699,
+            "p95CheckMs": 0.49043799999981275,
+            "solvesPerSecond": 1233.5277784292643
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.4021499999998923,
+            "p95CheckMs": 0.08613900000000285,
+            "solvesPerSecond": 2486.634340420907
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 6,
+            "elapsedMs": 0.5108470000000125,
+            "p95CheckMs": 0.16287699999975302,
+            "solvesPerSecond": 1957.5332731717629
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 51,
+      "callReduction": 8.5,
+      "speedup": 7.160188240243077
+    },
+    {
+      "case": "50%",
+      "target": 500000,
+      "k": 3,
+      "n": 50000,
+      "lo": 499751,
+      "hi": 500250,
+      "rangeSize": 500,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500000,
+        "partialLowerBound": null,
+        "calls": 251,
+        "elapsedMs": 16.12091819999987,
+        "p95CheckMs": 0.10445660000004864,
+        "solvesPerSecond": 62.031206138122336,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 251,
+            "elapsedMs": 16.612988999999743,
+            "p95CheckMs": 0.14012600000023667,
+            "solvesPerSecond": 60.193863969934334
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 251,
+            "elapsedMs": 16.620442999999796,
+            "p95CheckMs": 0.06696099999999205,
+            "solvesPerSecond": 60.16686799503553
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 251,
+            "elapsedMs": 13.282729000000018,
+            "p95CheckMs": 0.08983500000022104,
+            "solvesPerSecond": 75.28573382773966
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 251,
+            "elapsedMs": 15.205022999999983,
+            "p95CheckMs": 0.08185899999989488,
+            "solvesPerSecond": 65.76774004222165
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 251,
+            "elapsedMs": 18.883406999999806,
+            "p95CheckMs": 0.14350199999989854,
+            "solvesPerSecond": 52.95654539458956
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500000,
+        "partialLowerBound": null,
+        "calls": 8,
+        "elapsedMs": 0.8538935999999012,
+        "p95CheckMs": 0.3470400000002883,
+        "solvesPerSecond": 1171.1060956542076,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 8,
+            "elapsedMs": 0.6103929999999309,
+            "p95CheckMs": 0.12630200000012337,
+            "solvesPerSecond": 1638.2887746093306
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 8,
+            "elapsedMs": 1.2588759999998729,
+            "p95CheckMs": 0.7275480000002972,
+            "solvesPerSecond": 794.3594126825049
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 8,
+            "elapsedMs": 0.6870249999997213,
+            "p95CheckMs": 0.1520650000002206,
+            "solvesPerSecond": 1455.5511080388715
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 8,
+            "elapsedMs": 0.5247089999998025,
+            "p95CheckMs": 0.0825980000004165,
+            "solvesPerSecond": 1905.8182726051516
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 8,
+            "elapsedMs": 1.1884650000001784,
+            "p95CheckMs": 0.6466870000003837,
+            "solvesPerSecond": 841.4214974777127
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 251,
+      "callReduction": 31.375,
+      "speedup": 18.879305571562703
+    },
+    {
+      "case": "50%",
+      "target": 500000,
+      "k": 3,
+      "n": 50000,
+      "lo": 499001,
+      "hi": 501000,
+      "rangeSize": 2000,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500000,
+        "partialLowerBound": null,
+        "calls": 1001,
+        "elapsedMs": 65.69923840000001,
+        "p95CheckMs": 0.10314540000008492,
+        "solvesPerSecond": 15.22087659390584,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 1001,
+            "elapsedMs": 64.06517799999983,
+            "p95CheckMs": 0.09085300000015195,
+            "solvesPerSecond": 15.609103591345717
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 1001,
+            "elapsedMs": 67.33496299999979,
+            "p95CheckMs": 0.11738400000012916,
+            "solvesPerSecond": 14.85112570716053
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 1001,
+            "elapsedMs": 64.4397640000002,
+            "p95CheckMs": 0.09706099999993967,
+            "solvesPerSecond": 15.518368440952033
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 1001,
+            "elapsedMs": 68.84774800000014,
+            "p95CheckMs": 0.11154900000019552,
+            "solvesPerSecond": 14.524803338520208
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 1001,
+            "elapsedMs": 63.80853900000011,
+            "p95CheckMs": 0.0988800000000083,
+            "solvesPerSecond": 15.671883664347781
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500000,
+        "partialLowerBound": null,
+        "calls": 10,
+        "elapsedMs": 1.0692940000000817,
+        "p95CheckMs": 0.407919800000127,
+        "solvesPerSecond": 935.1964941353114,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 10,
+            "elapsedMs": 2.3099569999999403,
+            "p95CheckMs": 1.4449020000001838,
+            "solvesPerSecond": 432.9084913701969
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 10,
+            "elapsedMs": 1.1162070000000313,
+            "p95CheckMs": 0.3872070000002168,
+            "solvesPerSecond": 895.8911743072495
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 10,
+            "elapsedMs": 0.6541980000001786,
+            "p95CheckMs": 0.0814500000001317,
+            "solvesPerSecond": 1528.5892038797535
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 10,
+            "elapsedMs": 0.6296510000001945,
+            "p95CheckMs": 0.06283399999983885,
+            "solvesPerSecond": 1588.1813893723524
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 10,
+            "elapsedMs": 0.636457000000064,
+            "p95CheckMs": 0.06320600000026388,
+            "solvesPerSecond": 1571.1980542281717
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 1001,
+      "callReduction": 100.1,
+      "speedup": 61.44169741904003
+    },
+    {
+      "case": "50%",
+      "target": 500000,
+      "k": 3,
+      "n": 50000,
+      "lo": 1,
+      "hi": 1000000,
+      "rangeSize": 1000000,
+      "linear": {
+        "status": "CAPPED",
+        "completedRuns": 0,
+        "answer": null,
+        "partialLowerBound": 12000,
+        "calls": 12000,
+        "elapsedMs": 197.62190259999997,
+        "p95CheckMs": 0.02159220000003188,
+        "solvesPerSecond": null,
+        "runs": [
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 191.84972000000016,
+            "p95CheckMs": 0.02113199999985227,
+            "solvesPerSecond": null
+          },
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 221.96949899999981,
+            "p95CheckMs": 0.021585000000413856,
+            "solvesPerSecond": null
+          },
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 192.5258020000001,
+            "p95CheckMs": 0.02191499999980806,
+            "solvesPerSecond": null
+          },
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 190.3788129999998,
+            "p95CheckMs": 0.021407000000181142,
+            "solvesPerSecond": null
+          },
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 191.38567899999998,
+            "p95CheckMs": 0.021921999999904074,
+            "solvesPerSecond": null
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 500000,
+        "partialLowerBound": null,
+        "calls": 19,
+        "elapsedMs": 1.2333087999998498,
+        "p95CheckMs": 0.24307720000006156,
+        "solvesPerSecond": 810.826939692737,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 19,
+            "elapsedMs": 1.4506699999997181,
+            "p95CheckMs": 0.16566999999986365,
+            "solvesPerSecond": 689.3366513405491
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 19,
+            "elapsedMs": 1.2395369999999275,
+            "p95CheckMs": 0.08834200000001147,
+            "solvesPerSecond": 806.7528440055105
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 19,
+            "elapsedMs": 1.6444589999996424,
+            "p95CheckMs": 0.8075880000001234,
+            "solvesPerSecond": 608.1027255773586
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 19,
+            "elapsedMs": 0.8418240000000878,
+            "p95CheckMs": 0.08728599999994913,
+            "solvesPerSecond": 1187.8967575168867
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 500000,
+            "partialLowerBound": null,
+            "calls": 19,
+            "elapsedMs": 0.9900539999998728,
+            "p95CheckMs": 0.06650000000036016,
+            "solvesPerSecond": 1010.0459166875024
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 500001,
+      "callReduction": null,
+      "speedup": null
+    },
+    {
+      "case": "99%",
+      "target": 990000,
+      "k": 3,
+      "n": 50000,
+      "lo": 989902,
+      "hi": 990001,
+      "rangeSize": 100,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990000,
+        "partialLowerBound": null,
+        "calls": 100,
+        "elapsedMs": 7.061474000000089,
+        "p95CheckMs": 0.2124342000000979,
+        "solvesPerSecond": 141.6134931602081,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 100,
+            "elapsedMs": 6.264034000000265,
+            "p95CheckMs": 0.13764100000025792,
+            "solvesPerSecond": 159.64153451273694
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 100,
+            "elapsedMs": 9.951559999999972,
+            "p95CheckMs": 0.4716730000000098,
+            "solvesPerSecond": 100.48675785505014
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 100,
+            "elapsedMs": 7.169839000000138,
+            "p95CheckMs": 0.12928899999997157,
+            "solvesPerSecond": 139.47314577077404
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 100,
+            "elapsedMs": 5.431759000000056,
+            "p95CheckMs": 0.11227099999996426,
+            "solvesPerSecond": 184.10242427913124
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 100,
+            "elapsedMs": 6.490178000000014,
+            "p95CheckMs": 0.21129700000028606,
+            "solvesPerSecond": 154.0789790357056
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990000,
+        "partialLowerBound": null,
+        "calls": 7,
+        "elapsedMs": 0.5600205999999162,
+        "p95CheckMs": 0.314028000000053,
+        "solvesPerSecond": 1785.6485993553624,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 0.3415460000001076,
+            "p95CheckMs": 0.10089400000015303,
+            "solvesPerSecond": 2927.863303917144
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 0.31340499999987514,
+            "p95CheckMs": 0.060481999999865366,
+            "solvesPerSecond": 3190.7595603146037
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 0.27961399999958303,
+            "p95CheckMs": 0.03956100000004881,
+            "solvesPerSecond": 3576.3588375456566
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 0.29912800000010975,
+            "p95CheckMs": 0.061732000000120024,
+            "solvesPerSecond": 3343.0504666886186
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 7,
+            "elapsedMs": 1.5664099999999053,
+            "p95CheckMs": 1.3074710000000778,
+            "solvesPerSecond": 638.4024616799309
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 100,
+      "callReduction": 14.285714285714286,
+      "speedup": 12.609311157484468
+    },
+    {
+      "case": "99%",
+      "target": 990000,
+      "k": 3,
+      "n": 50000,
+      "lo": 989506,
+      "hi": 990005,
+      "rangeSize": 500,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990000,
+        "partialLowerBound": null,
+        "calls": 496,
+        "elapsedMs": 31.988148799999816,
+        "p95CheckMs": 0.10810539999993125,
+        "solvesPerSecond": 31.261577725310747,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 496,
+            "elapsedMs": 29.86627899999985,
+            "p95CheckMs": 0.08236799999986033,
+            "solvesPerSecond": 33.48257745800891
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 496,
+            "elapsedMs": 34.04929099999981,
+            "p95CheckMs": 0.11902999999983876,
+            "solvesPerSecond": 29.369187158699003
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 496,
+            "elapsedMs": 34.11681099999987,
+            "p95CheckMs": 0.12327099999993152,
+            "solvesPerSecond": 29.31106310024122
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 496,
+            "elapsedMs": 29.674920999999813,
+            "p95CheckMs": 0.09037100000023202,
+            "solvesPerSecond": 33.698489037258305
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 496,
+            "elapsedMs": 32.23344199999974,
+            "p95CheckMs": 0.12548699999979362,
+            "solvesPerSecond": 31.023680313135905
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990000,
+        "partialLowerBound": null,
+        "calls": 9,
+        "elapsedMs": 0.4151578000001791,
+        "p95CheckMs": 0.0827869999999166,
+        "solvesPerSecond": 2408.722659190237,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 0.479577000000063,
+            "p95CheckMs": 0.13771700000006604,
+            "solvesPerSecond": 2085.1708901800307
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 0.3251119999999901,
+            "p95CheckMs": 0.03597700000000259,
+            "solvesPerSecond": 3075.863087182357
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 0.40410300000030475,
+            "p95CheckMs": 0.06604399999969246,
+            "solvesPerSecond": 2474.616620018277
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 0.48638400000027104,
+            "p95CheckMs": 0.12396399999988716,
+            "solvesPerSecond": 2055.9886838371385
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 9,
+            "elapsedMs": 0.38061300000026677,
+            "p95CheckMs": 0.05023299999993469,
+            "solvesPerSecond": 2627.340632083768
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 496,
+      "callReduction": 55.111111111111114,
+      "speedup": 77.05057884010854
+    },
+    {
+      "case": "99%",
+      "target": 990000,
+      "k": 3,
+      "n": 50000,
+      "lo": 988021,
+      "hi": 990020,
+      "rangeSize": 2000,
+      "linear": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990000,
+        "partialLowerBound": null,
+        "calls": 1981,
+        "elapsedMs": 131.94223900000014,
+        "p95CheckMs": 0.09347499999994398,
+        "solvesPerSecond": 7.579074052244929,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 1981,
+            "elapsedMs": 124.59325100000024,
+            "p95CheckMs": 0.08616200000005847,
+            "solvesPerSecond": 8.02611692024954
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 1981,
+            "elapsedMs": 122.78212299999996,
+            "p95CheckMs": 0.07996300000013434,
+            "solvesPerSecond": 8.144508138208364
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 1981,
+            "elapsedMs": 140.5918590000001,
+            "p95CheckMs": 0.1036949999997887,
+            "solvesPerSecond": 7.1127873769703776
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 1981,
+            "elapsedMs": 145.23021299999982,
+            "p95CheckMs": 0.10952900000029331,
+            "solvesPerSecond": 6.885619592116147
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 1981,
+            "elapsedMs": 126.51374900000064,
+            "p95CheckMs": 0.08802599999944505,
+            "solvesPerSecond": 7.904279241618197
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990000,
+        "partialLowerBound": null,
+        "calls": 11,
+        "elapsedMs": 0.9191460000003644,
+        "p95CheckMs": 0.4136687999999594,
+        "solvesPerSecond": 1087.9664384108767,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 0.5185670000000755,
+            "p95CheckMs": 0.04719199999999546,
+            "solvesPerSecond": 1928.3911240010536
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 0.5315010000003895,
+            "p95CheckMs": 0.06614599999966231,
+            "solvesPerSecond": 1881.464004770014
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 1.346451000000343,
+            "p95CheckMs": 0.8321240000004764,
+            "solvesPerSecond": 742.6931986383057
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 1.6313950000003388,
+            "p95CheckMs": 1.0648639999999432,
+            "solvesPerSecond": 612.9723334936004
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 11,
+            "elapsedMs": 0.5678160000006756,
+            "p95CheckMs": 0.058017999999719905,
+            "solvesPerSecond": 1761.1338884406396
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 1981,
+      "callReduction": 180.0909090909091,
+      "speedup": 143.54872784078682
+    },
+    {
+      "case": "99%",
+      "target": 990000,
+      "k": 3,
+      "n": 50000,
+      "lo": 1,
+      "hi": 1000000,
+      "rangeSize": 1000000,
+      "linear": {
+        "status": "CAPPED",
+        "completedRuns": 0,
+        "answer": null,
+        "partialLowerBound": 12000,
+        "calls": 12000,
+        "elapsedMs": 198.7893702000003,
+        "p95CheckMs": 0.021177600000191886,
+        "solvesPerSecond": null,
+        "runs": [
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 201.3312620000006,
+            "p95CheckMs": 0.02156600000034814,
+            "solvesPerSecond": null
+          },
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 189.48653600000034,
+            "p95CheckMs": 0.021345000000110304,
+            "solvesPerSecond": null
+          },
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 195.90030100000058,
+            "p95CheckMs": 0.020819000000301457,
+            "solvesPerSecond": null
+          },
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 211.1739889999999,
+            "p95CheckMs": 0.021318000000064785,
+            "solvesPerSecond": null
+          },
+          {
+            "status": "CAPPED",
+            "answer": null,
+            "partialLowerBound": 12000,
+            "calls": 12000,
+            "elapsedMs": 196.0547630000001,
+            "p95CheckMs": 0.02084000000013475,
+            "solvesPerSecond": null
+          }
+        ]
+      },
+      "binary": {
+        "status": "OPTIMAL",
+        "completedRuns": 5,
+        "answer": 990000,
+        "partialLowerBound": null,
+        "calls": 20,
+        "elapsedMs": 1.6147539999999936,
+        "p95CheckMs": 0.09715980000000854,
+        "solvesPerSecond": 619.2893778247361,
+        "runs": [
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 1.306829000000107,
+            "p95CheckMs": 0.06692199999997683,
+            "solvesPerSecond": 765.2110566875376
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 1.9498309999999037,
+            "p95CheckMs": 0.12228699999923265,
+            "solvesPerSecond": 512.8649611171683
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 1.5556240000005346,
+            "p95CheckMs": 0.15649800000028335,
+            "solvesPerSecond": 642.8288583871529
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 2.2097029999995357,
+            "p95CheckMs": 0.06874500000049011,
+            "solvesPerSecond": 452.5495055218779
+          },
+          {
+            "status": "OPTIMAL",
+            "answer": 990000,
+            "partialLowerBound": null,
+            "calls": 20,
+            "elapsedMs": 1.0517829999998867,
+            "p95CheckMs": 0.07134700000005978,
+            "solvesPerSecond": 950.7664603821394
+          }
+        ]
+      },
+      "theoreticalLinearCalls": 990001,
+      "callReduction": null,
+      "speedup": null
+    }
+  ]
+}

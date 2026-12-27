@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ThresholdFit FloodWatch — exact corridor sensor placement and measured algorithm benchmarks.">
+<title>ThresholdFit · FloodWatch</title>
+<style>:root{--navy:#142e35;--ink:#1d373d;--muted:#66797b;--teal:#087f76;--mint:#e3f2ec;--line:#dbe5e1;--bg:#f3f7f5;--white:#fff;--orange:#c56920;--error:#b32d24;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:3px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:var(--teal)}.top{height:72px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(24px,calc((100vw - 1280px)/2));position:sticky;top:0;z-index:2}.brand{display:flex;align-items:center;gap:12px;font-weight:750;white-space:nowrap;font-size:19px;line-height:1.1}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#b6d9ce;margin-top:5px}.brandmark{display:grid;place-items:center;background:#b8f0d5;color:#133e37;border-radius:11px;width:40px;height:40px;font-size:31px}.top nav{display:flex;gap:6px}.nav{background:none;color:#bccecd;border:0;border-radius:7px;padding:10px 14px;font-size:14px;font-weight:650}.nav.active{background:#28464a;color:white}.system{white-space:nowrap;font-size:13px;color:#dce9e5;display:flex;align-items:center;gap:7px}.system i{width:8px;height:8px;background:#f3bc65;border-radius:50%}.system.connected i{background:#80d6ab}main{max-width:1280px;margin:auto;padding:32px 24px 20px}.hero{display:flex;justify-content:space-between;align-items:center;gap:22px;margin-bottom:26px}.eyebrow{font-size:12px;color:var(--teal);font-weight:800;letter-spacing:1.8px}h1{font-size:clamp(26px,3.3vw,43px);line-height:1.14;margin:9px 0 8px;letter-spacing:-1.7px}h2{font-size:18px;line-height:1.3;margin:0;font-weight:750}h3{font-size:15px;margin:0 0 12px}p{margin:0;color:var(--muted)}.hero p{max-width:720px}.hero-note{flex:0 0 auto;background:#deeee7;border:1px solid #c9e1d7;padding:16px 20px;border-radius:12px;display:flex;flex-direction:column;gap:4px}.hero-note span{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1px}.hero-note strong{font-size:16px}.hero-note small{color:var(--muted);font-size:13px}.workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0;box-shadow:0 3px 10px #254d3d06}.panelhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.panelhead p{font-size:13px;margin-top:5px}.textbtn{border:0;background:transparent;color:var(--teal);font-weight:650;font-size:13px;padding:0}.input-panel label:not(.upload){display:block;font-size:14px;font-weight:700;margin:16px 0 7px}.input-panel label:first-child{margin-top:0}textarea,input[type=number],select{width:100%;border:1px solid #c6d7d2;border-radius:8px;padding:11px;background:#f8fbf9;color:var(--ink)}textarea{font-family:ui-monospace,monospace;resize:vertical;min-height:90px;line-height:1.7}.under{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:6px 0 13px}.upload{display:flex;justify-content:center;align-items:center;border:1px dashed #84b2a4;color:var(--teal);background:#f5faf8;border-radius:8px;gap:8px;padding:10px;cursor:pointer;font-size:14px;font-weight:700}.upload:hover{background:#e5f1ec}.upload input{width:0;height:0;opacity:0;position:absolute}.upload:focus-within{outline:2px solid var(--teal)}.sample{display:inline-block;font-size:13px;margin:7px 0}.split{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}.hint{font-size:13px;background:var(--mint);border-radius:8px;padding:12px 13px;margin:18px 0;color:#3c635b}.hint strong{color:var(--teal);font-size:13px}.primary{width:100%;padding:13px 12px;background:var(--teal);color:#fff;border:0;border-radius:8px;font-weight:750}.primary:hover{background:#06665d}#error{font-size:14px;color:var(--error);margin-top:9px}.results{display:flex;flex-direction:column;gap:16px}.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{display:flex;flex-direction:column;gap:4px;background:white;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.metric span{font-size:13px;font-weight:650;color:var(--muted)}.metric strong{font-size:clamp(23px,3vw,34px);line-height:1.25;letter-spacing:-1px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.metric small{font-size:12px;color:var(--muted)}.mainmetric{background:#e1f3e8;border-color:#bcdeca}.mainmetric strong{color:#096f55}.pill{padding:5px 9px;border-radius:7px;font-size:12px;background:#ecf2ef;color:#42635d;font-weight:700;white-space:nowrap}.pill.success{background:#dbf4e2;color:#11734e}.pill.fail{background:#fbe6e1;color:var(--error)}canvas{width:100%;display:block}#river{height:195px;border-radius:9px;background:#f4f9f8}.legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:12px;color:var(--muted);margin-top:13px}.legend span{display:flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.green{background:var(--teal)}.gray{background:#9baeb0}.orange{background:var(--orange)}#spanLabel{margin-left:auto}.outline{background:white;color:var(--teal);border:1px solid #bad3ca;border-radius:8px;padding:8px 11px;font-size:13px;font-weight:700;white-space:nowrap}.sites{display:flex;flex-wrap:wrap;gap:8px;max-height:150px;overflow:auto}.site{display:flex;align-items:center;gap:6px;border:1px solid #cce0d8;background:#f1faf5;color:#1e6654;padding:7px 10px;border-radius:7px;font-size:14px;font-variant-numeric:tabular-nums}.site b{font-size:11px;color:#718d83}.gap{color:var(--muted);font-size:12px;align-self:center}.below{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.compare{display:grid;gap:14px}.compare-row{display:grid;grid-template-columns:1fr auto;gap:4px}.compare-row strong{font-size:14px}.compare-row span{font-size:13px;color:var(--muted)}.bar-bg{grid-column:span 2;background:#edf2ef;height:9px;border-radius:4px;overflow:hidden}.bar{height:100%;border-radius:4px}.bar.binary{background:var(--teal)}.bar.linear{background:var(--orange)}.subtle{font-size:13px;color:var(--muted);margin-top:12px}.scroll{overflow:auto;max-height:320px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid var(--line)}th{color:#536965;background:#f4f8f6;position:sticky;top:0;font-size:12px}td.good{color:#087f56;font-weight:700}td.bad{color:var(--error);font-weight:700}.disclaimer{font-size:13px;margin-top:20px}.benchmark-metrics{margin-bottom:18px}.benchmark-card{margin:18px 0}.seg{display:flex;border:1px solid #c5d9d2;border-radius:8px;overflow:hidden}.case{border:0;background:none;color:var(--muted);padding:7px 12px;font-weight:700}.case.active{background:var(--teal);color:white}.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:17px}.charts canvas{height:220px}.bench-table td,.bench-table th{padding:9px 10px}.method{margin-top:18px}.method p{margin-top:12px}footer{max-width:1280px;margin:auto;padding:18px 24px 29px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;border-top:1px solid var(--line)}[hidden]{display:none!important}
+@media(max-width:900px){.workspace{grid-template-columns:285px minmax(0,1fr)}.hero-note{display:none}.metric{padding:11px}.metric strong{font-size:24px}.below{grid-template-columns:1fr}.top{padding:0 18px}.system{display:none}}
+@media(max-width:650px){.top{height:auto;min-height:76px;flex-wrap:wrap;gap:6px;padding:12px 16px}.top nav{width:100%;justify-content:stretch}.nav{flex:1;padding:8px;font-size:13px}.brandmark{width:33px;height:33px}.brand{font-size:17px}.brand small{font-size:9px}.workspace{grid-template-columns:1fr}main{padding:22px 13px}.hero{margin-bottom:17px}.hero p{font-size:14px}.panel{padding:15px}.metric-grid{gap:7px}.metric span{font-size:12px}.metric strong{font-size:21px}.metric small{font-size:11px}.metric{padding:10px}.charts{grid-template-columns:1fr}footer{gap:5px;flex-direction:column}.split{grid-template-columns:1fr 1fr}.benchmark-card .panelhead{flex-wrap:wrap}.sites{max-height:175px}}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><span class="brandmark" aria-hidden="true">≈</span><div>ThresholdFit <small>FLOODWATCH</small></div></div>
+ <nav aria-label="Main navigation"><button class="nav active" data-tab="planner" aria-selected="true">Placement planner</button><button class="nav" data-tab="benchmark" aria-selected="false">Benchmarks</button></nav>
+ <span class="system"><i></i><span id="apiStatus">Offline mode</span></span>
+</header>
+<main>
+<section id="planner">
+<div class="hero"><div><span class="eyebrow">RIVER CORRIDOR PLANNING</span><h1>Make every placement count.</h1><p>Find the largest guaranteed spacing for a fixed number of river monitoring sensors, using approved candidate sites.</p></div><div class="hero-note"><span>CORE ALGORITHM</span><strong>Binary search on answer</strong><small>Exact optimum · Greedy feasibility</small></div></div>
+<div class="workspace">
+ <aside class="panel input-panel">
+  <div class="panelhead"><h2>Configuration</h2><button id="reset" class="textbtn">Reset example</button></div>
+  <form id="plannerForm">
+   <label for="positions">Candidate positions</label>
+   <textarea id="positions" rows="5" required spellcheck="false">0, 2, 5, 9, 14, 20</textarea>
+   <div class="under"><span id="count">6 candidate sites</span><span>Integer offsets</span></div>
+   <label class="upload"><input type="file" id="upload" accept=".csv,.txt,text/csv,text/plain"><span>↥</span> Import CSV / TXT</label>
+   <a class="sample" href="data:text/csv;charset=utf-8,position%0A0%0A2%0A5%0A9%0A14%0A20%0A%0A" download="sample.csv">Download sample CSV</a>
+   <div class="split"><div><label for="sensorCount">Sensors to install</label><input id="sensorCount" type="number" min="2" step="1" value="3" required></div><div><label for="unit">Distance unit</label><select id="unit"><option value="km">Kilometres (km)</option><option value="m" selected>Metres (m)</option></select></div></div>
+   <div class="hint"><strong>Planning model</strong><br>Choose K distinct sites. Maximise their closest adjacent separation.</div>
+   <button class="primary" type="submit" id="run">Optimise placement</button>
+   <p id="error" role="alert"></p>
+  </form>
+ </aside>
+ <div class="results">
+  <div class="metric-grid">
+   <div class="metric mainmetric"><span>Optimal minimum spacing</span><strong id="spacing">—</strong><small>Largest feasible distance</small></div>
+   <div class="metric"><span>Selected sensors</span><strong id="selectedCount">—</strong><small id="candidateSummary">Awaiting calculation</small></div>
+   <div class="metric"><span>Feasibility evaluations</span><strong id="checks">—</strong><small>Binary search</small></div>
+  </div>
+  <article class="panel corridor">
+   <div class="panelhead"><div><h2>Corridor layout</h2><p>Distance along the river · schematic, not a geographic map</p></div><span id="resultStatus" class="pill">Ready</span></div>
+   <canvas id="river" aria-label="Diagram of selected and candidate locations along a river" role="img"></canvas>
+   <div class="legend"><span><i class="dot green"></i>Selected sensor</span><span><i class="dot gray"></i>Candidate site</span><span id="spanLabel"></span></div>
+  </article>
+  <article class="panel selection">
+   <div class="panelhead"><div><h2>Selected sites</h2><p>Greedy placement at the optimal distance</p></div><button class="outline" id="export" disabled>Export CSV</button></div>
+   <div id="sites" class="sites"><p>Run the optimiser to see your placement.</p></div>
+  </article>
+ </div>
+</div>
+<div class="below">
+ <article class="panel"><div class="panelhead"><div><h2>Algorithm comparison</h2><p>Same input and feasibility predicate</p></div></div>
+ <div class="compare" id="compare"><p>Run the optimiser to compare both methods.</p></div><p class="subtle" id="comparisonNote"></p></article>
+ <article class="panel trace"><div class="panelhead"><div><h2>Binary search trace</h2><p>How the search interval narrowed</p></div></div>
+ <div class="scroll"><table><thead><tr><th>LO</th><th>MID</th><th>HI</th><th>Feasible?</th></tr></thead><tbody id="trace"><tr><td colspan="4">Awaiting calculation</td></tr></tbody></table></div></article>
+</div>
+<p class="disclaimer">FloodWatch optimises separation only, not water-level prediction, hazard coverage, or actual sensor performance. Candidate sites must be independently approved.</p>
+</section>
+<section id="benchmark" hidden>
+ <div class="hero smallhero"><div><span class="eyebrow">PERFORMANCE LAB</span><h1>Measure, don't just claim.</h1><p>Actual five-run comparisons over 50,000 candidate positions and a million-value search interval.</p></div><div class="hero-note"><span>REPRODUCIBLE RESULTS</span><strong>3 target boundaries</strong><small>1% · 50% · 99%</small></div></div>
+ <div class="metric-grid benchmark-metrics"><div class="metric mainmetric"><span>Workload per case</span><strong>50,000</strong><small>Distinct candidate positions</small></div><div class="metric"><span>Full search range</span><strong>1M</strong><small>1 through 1,000,000</small></div><div class="metric"><span>Repeats</span><strong>5</strong><small>8 excluded warm-up runs</small></div></div>
+ <article class="panel benchmark-card"><div class="panelhead"><div><h2>Scaling comparison</h2><p>Measured means · logarithmic axes</p></div><div class="seg"><button data-case="1%" class="case active">1%</button><button data-case="50%" class="case">50%</button><button data-case="99%" class="case">99%</button></div></div>
+ <div class="legend"><span><i class="dot orange"></i>Linear probing</span><span><i class="dot green"></i>Binary search</span><span>× Capped attempt</span></div>
+ <div class="charts"><div><h3>Feasibility calls</h3><canvas id="callsChart" role="img" aria-label="Feasibility calls by search interval size"></canvas></div><div><h3>Search time (ms)</h3><canvas id="timeChart" role="img" aria-label="Measured search time by search interval size"></canvas></div></div>
+ <p class="subtle">Smaller windows contain the exact boundary; the full-range linear scan stops after at most 12,000 checks. Capped runs are not completed solves or speedups.</p></article>
+ <article class="panel"><div class="panelhead"><div><h2>Measured results</h2><p>Full range and completed smaller-range comparisons</p></div><button id="benchExport" class="outline">Export results</button></div>
+ <div class="scroll"><table class="bench-table"><thead><tr><th>Boundary</th><th>Range size</th><th>Method</th><th>Status</th><th>Calls</th><th>Mean ms</th><th>p95 check ms</th><th>Solves/s</th></tr></thead><tbody id="benchTable"><tr><td colspan="8">Loading measured data…</td></tr></tbody></table></div></article>
+ <article class="panel method"><h2>Methodology</h2><p id="methodology">Loading…</p><p id="environment" class="subtle"></p></article>
+</section>
+</main>
+<footer>Offline demo (no HTTP server) · ThresholdFit / FloodWatch <span>Exact algorithm · Reproducible benchmarks</span></footer>
+<script>// Distances are exact, non-negative integer offsets in a consistent user-selected unit.
+const MAX_POSITIONS = 50_000;
+const MAX_COORD = 1_000_000_000;
+class InputError extends Error {}
+
+function prepare(input) {
+  if (!input || typeof input !== 'object') throw new InputError('Provide a JSON object.');
+  const {positions, k, lo = 0, hi} = input;
+  if (!Array.isArray(positions) || positions.length < 2 || positions.length > MAX_POSITIONS)
+    throw new InputError('Provide 2–50,000 candidate positions.');
+  if (positions.some(p => !Number.isSafeInteger(p) || p < 0 || p > MAX_COORD))
+    throw new InputError('Positions must be integer offsets from 0 to 1,000,000,000.');
+  const sorted = [...positions].sort((a,b) => a-b);
+  if (sorted.some((p,i) => i > 0 && p === sorted[i-1]))
+    throw new InputError('Candidate positions must be distinct.');
+  if (!Number.isSafeInteger(k) || k < 2 || k > sorted.length)
+    throw new InputError('Sensor count must be an integer between 2 and the number of candidates.');
+  const span = sorted.at(-1) - sorted[0];
+  const upper = hi ?? span;
+  if (!Number.isSafeInteger(lo) || !Number.isSafeInteger(upper) || lo < 0 || upper < lo || upper > MAX_COORD)
+    throw new InputError('Search bounds must satisfy 0 ≤ LO ≤ HI ≤ 1,000,000,000.');
+  return { positions: sorted, k, lo, hi: upper, span };
+}
+
+// Greedily select the earliest possible site. If any placement works for d,
+// the greedy placement works too: each greedy site is no later than its counterpart.
+function feasible(positions, k, d) {
+  let last = positions[0], count = 1;
+  for (let i=1; i<positions.length; i++) {
+    if (positions[i]-last >= d) {
+      last = positions[i];
+      if (++count >= k) return true;
+    }
+  }
+  return false;
+}
+
+function placement(positions, k, d) {
+  const selected = [positions[0]];
+  for (let i=1; i<positions.length && selected.length<k; i++) {
+    if (positions[i]-selected.at(-1) >= d) selected.push(positions[i]);
+  }
+  return selected;
+}
+
+function p95(samples) {
+  if (!samples.length) return null;
+  const sorted = [...samples].sort((a,b)=>a-b);
+  return sorted[Math.ceil(sorted.length * .95)-1];
+}
+
+// The instrumentation and predicate are identical for both search methods.
+function solve(data, method='binary', {maxCalls=Infinity, trace=false}={}) {
+  if (!['binary','linear'].includes(method)) throw new InputError('Choose binary or linear.');
+  if (!(maxCalls > 0)) throw new InputError('maxCalls must be positive.');
+  const started = performance.now();
+  const samples = [], steps = [];
+  let answer = null, completed = true;
+  const test = (d,l,h) => {
+    const t = performance.now();
+    const ok = feasible(data.positions,data.k,d);
+    samples.push(performance.now()-t);
+    if (trace && steps.length < 100) steps.push({lo:l,hi:h,mid:d,feasible:ok});
+    return ok;
+  };
+  let lo = data.lo, hi = data.hi;
+  if (method === 'linear') {
+    // For maximum-feasible searches, scan upwards; stop at the first false.
+    for (let d=lo; d<=hi; d++) {
+      if (samples.length >= maxCalls) { completed=false; break; }
+      if (!test(d,d,hi)) break;
+      answer = d;
+    }
+  } else {
+    while (lo <= hi) {
+      if (samples.length >= maxCalls) { completed=false; break; }
+      const mid = lo + Math.floor((hi-lo)/2);
+      if (test(mid,lo,hi)) { answer = mid; lo = mid+1; }
+      else hi = mid-1;
+    }
+  }
+  const elapsedMs = performance.now()-started;
+  const selected = completed && answer !== null ? placement(data.positions,data.k,answer) : [];
+  return {method, status:!completed?'CAPPED':answer===null?'INFEASIBLE':'OPTIMAL',
+    answer:completed?answer:null, partialLowerBound:completed?null:answer, selected,
+    gaps:selected.slice(1).map((p,i)=>p-selected[i]), calls:samples.length, elapsedMs,
+    p95CheckMs:p95(samples), solvesPerSecond:completed&&elapsedMs>0?1000/elapsedMs:null,
+    trace:steps, traceTruncated:trace&&samples.length>steps.length};
+}
+
+
+const MAX_BODY = 2_000_000;
+const LINEAR_CAP = 2500;
+
+function handleApi(method, path, body, benchmarkData=null) {
+  try {
+    if (method==='GET' && path==='/api/health') return {status:200,body:{ok:true}};
+    if (method==='GET' && path==='/api/benchmarks') return benchmarkData
+      ? {status:200,body:benchmarkData} : {status:503,body:{error:'Benchmark data not generated.'}};
+    if (method!=='POST') return {status:404,body:{error:'Endpoint not found.'}};
+    if (!['/api/optimize','/api/compare','/api/feasible'].includes(path))
+      return {status:404,body:{error:'Endpoint not found.'}};
+    const data=prepare(body);
+    const context={candidateCount:data.positions.length, k:data.k, lo:data.lo, hi:data.hi, span:data.span};
+    if (path==='/api/feasible') {
+      const d=body.distance;
+      if (!Number.isSafeInteger(d)||d<0||d>1_000_000_000) throw new InputError('Distance must be a non-negative integer.');
+      const ok=feasible(data.positions,data.k,d);
+      return {status:200,body:{...context,distance:d,feasible:ok,selected:ok?placement(data.positions,data.k,d):[]}};
+    }
+    const binary=solve(data,'binary',{trace:true});
+    if(path==='/api/optimize') return {status:200,body:{...context,binary}};
+    const linear=solve(data,'linear',{maxCalls:LINEAR_CAP,trace:true});
+    return {status:200,body:{...context,binary,linear,linearCap:LINEAR_CAP,
+      agreement:linear.status==='CAPPED'?null:linear.answer===binary.answer}};
+  } catch(error) {
+    if(error instanceof InputError) return {status:400,body:{error:error.message}};
+    throw error;
+  }
+}
+
+
+const BENCHMARK={"generatedAt":"2026-12-26T17:51:55.060Z","environment":{"node":"v24.24.0","platform":"linux","arch":"x64","cpu":"INTEL(R) XEON(R) PLATINUM 8573C","logicalCpus":9,"memoryBytes":10451398656},"methodology":{"repeats":5,"fullRange":1000000,"linearCap":12000,"positions":50000,"rangeSizes":[100,500,2000,1000000],"notes":"Same sorted positions and predicate for both methods; 8 warm-up runs per case; 5 measured solves, alternating method order; elapsed includes search and per-call timing, excludes sorting, reconstruction, and p95 calculation. p95 is the mean of each run’s nearest-rank p95. Throughput is 1000/mean solve ms for completed runs only. Full-range naive attempts cap at 12,000 feasibility calls. Smaller windows contain the known exact boundary and finish without a cap."},"rows":[{"case":"1%","target":10000,"k":6,"n":50000,"lo":10000,"hi":10099,"rangeSize":100,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":10000,"partialLowerBound":null,"calls":2,"elapsedMs":0.4488761999999838,"p95CheckMs":0.3770759999999882,"solvesPerSecond":2227.785745824876,"runs":[{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":2,"elapsedMs":0.1608969999999772,"p95CheckMs":0.09359599999999091,"solvesPerSecond":6215.156280105544},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":2,"elapsedMs":1.6538369999999532,"p95CheckMs":1.5781799999999748,"solvesPerSecond":604.6545094831162},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":2,"elapsedMs":0.1436409999999455,"p95CheckMs":0.07138099999997394,"solvesPerSecond":6961.800600109853},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":2,"elapsedMs":0.14379200000001902,"p95CheckMs":0.07140199999997776,"solvesPerSecond":6954.489818625986},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":2,"elapsedMs":0.14221400000002404,"p95CheckMs":0.07082100000002356,"solvesPerSecond":7031.656517641238}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":10000,"partialLowerBound":null,"calls":7,"elapsedMs":1.682101799999998,"p95CheckMs":1.2283436000000052,"solvesPerSecond":594.4943403544311,"runs":[{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":7,"elapsedMs":1.58349800000002,"p95CheckMs":1.1168670000000134,"solvesPerSecond":631.5132699883343},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":7,"elapsedMs":1.4610099999999875,"p95CheckMs":1.0172430000000077,"solvesPerSecond":684.4580119232644},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":7,"elapsedMs":0.5797110000000316,"p95CheckMs":0.15208599999999706,"solvesPerSecond":1724.9974556286588},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":7,"elapsedMs":2.101251999999988,"p95CheckMs":1.6713290000000143,"solvesPerSecond":475.90674512148263},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":7,"elapsedMs":2.685037999999963,"p95CheckMs":2.1841929999999934,"solvesPerSecond":372.4342076350553}]},"theoreticalLinearCalls":2,"callReduction":0.2857142857142857,"speedup":0.26685436041979405},{"case":"1%","target":10000,"k":6,"n":50000,"lo":9996,"hi":10495,"rangeSize":500,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":10000,"partialLowerBound":null,"calls":6,"elapsedMs":0.46992179999998596,"p95CheckMs":0.09600260000000845,"solvesPerSecond":2128.0136397162887,"runs":[{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":6,"elapsedMs":0.4705219999999599,"p95CheckMs":0.10575600000004215,"solvesPerSecond":2125.2991358535523},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":6,"elapsedMs":0.42916299999996,"p95CheckMs":0.07363100000003442,"solvesPerSecond":2330.116995174545},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":6,"elapsedMs":0.42962300000004916,"p95CheckMs":0.07331899999996949,"solvesPerSecond":2327.6221245135516},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":6,"elapsedMs":0.5294569999999794,"p95CheckMs":0.13062999999999647,"solvesPerSecond":1888.7275076163671},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":6,"elapsedMs":0.4908439999999814,"p95CheckMs":0.09667699999999968,"solvesPerSecond":2037.307168876543}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":10000,"partialLowerBound":null,"calls":9,"elapsedMs":1.5926917999999888,"p95CheckMs":0.7570208000000094,"solvesPerSecond":627.8678649566772,"runs":[{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":9,"elapsedMs":0.8374459999999999,"p95CheckMs":0.19549700000004577,"solvesPerSecond":1194.1068439039652},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":9,"elapsedMs":1.7431439999999725,"p95CheckMs":0.9374779999999987,"solvesPerSecond":573.6760703648212},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":9,"elapsedMs":2.255761000000007,"p95CheckMs":1.6089489999999955,"solvesPerSecond":443.30937541698654},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":9,"elapsedMs":0.7058509999999956,"p95CheckMs":0.09699799999998504,"solvesPerSecond":1416.7295930727678},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":9,"elapsedMs":2.4212569999999687,"p95CheckMs":0.9461820000000216,"solvesPerSecond":413.00861494670454}]},"theoreticalLinearCalls":6,"callReduction":0.6666666666666666,"speedup":0.2950487972625898},{"case":"1%","target":10000,"k":6,"n":50000,"lo":9981,"hi":11980,"rangeSize":2000,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":10000,"partialLowerBound":null,"calls":21,"elapsedMs":2.788758999999993,"p95CheckMs":0.3250091999999881,"solvesPerSecond":358.58243756452333,"runs":[{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":21,"elapsedMs":5.337048999999979,"p95CheckMs":1.2286409999999819,"solvesPerSecond":187.3694620379172},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":21,"elapsedMs":1.5308619999999564,"p95CheckMs":0.08701600000000553,"solvesPerSecond":653.2267441480868},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":21,"elapsedMs":1.5847349999999665,"p95CheckMs":0.09161999999997761,"solvesPerSecond":631.0203283198902},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":21,"elapsedMs":3.886275000000012,"p95CheckMs":0.12417499999997972,"solvesPerSecond":257.31581012666294},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":21,"elapsedMs":1.604874000000052,"p95CheckMs":0.09359399999999596,"solvesPerSecond":623.1018759104874}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":10000,"partialLowerBound":null,"calls":11,"elapsedMs":1.5457859999999983,"p95CheckMs":0.7732807999999863,"solvesPerSecond":646.9200781996998,"runs":[{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":11,"elapsedMs":2.1163700000000176,"p95CheckMs":1.3063779999999952,"solvesPerSecond":472.50717029630533},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":11,"elapsedMs":2.103644999999972,"p95CheckMs":1.2895669999999768,"solvesPerSecond":475.3653777134514},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":11,"elapsedMs":1.741455999999971,"p95CheckMs":0.9515789999999811,"solvesPerSecond":574.2321367866984},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":11,"elapsedMs":0.8372360000000185,"p95CheckMs":0.12121799999999894,"solvesPerSecond":1194.4063561528385},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":11,"elapsedMs":0.9302230000000122,"p95CheckMs":0.1976619999999798,"solvesPerSecond":1075.0110457384808}]},"theoreticalLinearCalls":21,"callReduction":1.9090909090909092,"speedup":1.804104190360112},{"case":"1%","target":10000,"k":6,"n":50000,"lo":1,"hi":1000000,"rangeSize":1000000,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":10000,"partialLowerBound":null,"calls":10001,"elapsedMs":641.4973079999999,"p95CheckMs":0.058813199999895004,"solvesPerSecond":1.5588529952178696,"runs":[{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":10001,"elapsedMs":898.972708,"p95CheckMs":0.09031899999990856,"solvesPerSecond":1.1123808221328115},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":10001,"elapsedMs":628.09617,"p95CheckMs":0.048431000000164204,"solvesPerSecond":1.592112876599773},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":10001,"elapsedMs":544.7547470000002,"p95CheckMs":0.04962699999987308,"solvesPerSecond":1.8356884552306612},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":10001,"elapsedMs":593.6216179999997,"p95CheckMs":0.05595999999968626,"solvesPerSecond":1.6845747689734583},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":10001,"elapsedMs":542.0412969999998,"p95CheckMs":0.04972899999984293,"solvesPerSecond":1.8448778820629241}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":10000,"partialLowerBound":null,"calls":20,"elapsedMs":3.9868427999999767,"p95CheckMs":0.36326639999997495,"solvesPerSecond":250.82503880012672,"runs":[{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":20,"elapsedMs":5.158325999999988,"p95CheckMs":1.4373319999999694,"solvesPerSecond":193.86134183841855},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":20,"elapsedMs":4.802778999999873,"p95CheckMs":0.10164699999995719,"solvesPerSecond":208.21278680531134},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":20,"elapsedMs":3.075745000000097,"p95CheckMs":0.12642700000014884,"solvesPerSecond":325.1244820360493},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":20,"elapsedMs":3.5297459999997045,"p95CheckMs":0.08373799999981202,"solvesPerSecond":283.30650420740864},{"status":"OPTIMAL","answer":10000,"partialLowerBound":null,"calls":20,"elapsedMs":3.3676180000002205,"p95CheckMs":0.06718799999998737,"solvesPerSecond":296.94579373311774}]},"theoreticalLinearCalls":10001,"callReduction":500.05,"speedup":160.90358716927682},{"case":"50%","target":500000,"k":3,"n":50000,"lo":499951,"hi":500050,"rangeSize":100,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":500000,"partialLowerBound":null,"calls":51,"elapsedMs":4.751534600000104,"p95CheckMs":0.08763779999999315,"solvesPerSecond":210.45832224392896,"runs":[{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":51,"elapsedMs":6.169572000000244,"p95CheckMs":0.08429500000011103,"solvesPerSecond":162.0857978478832},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":51,"elapsedMs":4.6155760000001465,"p95CheckMs":0.06511700000010023,"solvesPerSecond":216.65768259475487},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":51,"elapsedMs":4.736202000000048,"p95CheckMs":0.09883099999979095,"solvesPerSecond":211.13964311488186},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":51,"elapsedMs":4.888010000000122,"p95CheckMs":0.0995069999999032,"solvesPerSecond":204.58223285140068},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":51,"elapsedMs":3.348312999999962,"p95CheckMs":0.09043900000006033,"solvesPerSecond":298.65786143649393}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":500000,"partialLowerBound":null,"calls":6,"elapsedMs":0.4379926000001433,"p95CheckMs":0.10180140000002211,"solvesPerSecond":2283.1435964892394,"runs":[{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":6,"elapsedMs":0.4165490000000318,"p95CheckMs":0.08824400000003152,"solvesPerSecond":2400.6779514533073},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":6,"elapsedMs":0.4800540000001092,"p95CheckMs":0.12603699999999662,"solvesPerSecond":2083.098984697081},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":6,"elapsedMs":0.4334970000004432,"p95CheckMs":0.08337699999992765,"solvesPerSecond":2306.821039128247},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":6,"elapsedMs":0.47908800000004703,"p95CheckMs":0.14807500000006257,"solvesPerSecond":2087.2992018165805},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":6,"elapsedMs":0.38077500000008513,"p95CheckMs":0.0632740000000922,"solvesPerSecond":2626.222835006963}]},"theoreticalLinearCalls":51,"callReduction":8.5,"speedup":10.848435795487298},{"case":"50%","target":500000,"k":3,"n":50000,"lo":499751,"hi":500250,"rangeSize":500,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":500000,"partialLowerBound":null,"calls":251,"elapsedMs":25.45283500000005,"p95CheckMs":0.11538560000008147,"solvesPerSecond":39.28835432280915,"runs":[{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":251,"elapsedMs":21.620096999999987,"p95CheckMs":0.09146400000008725,"solvesPerSecond":46.25326149091748},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":251,"elapsedMs":27.70744300000024,"p95CheckMs":0.10217000000011467,"solvesPerSecond":36.09138526424078},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":251,"elapsedMs":22.219598000000133,"p95CheckMs":0.08186299999988478,"solvesPerSecond":45.00531467761001},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":251,"elapsedMs":28.9940059999999,"p95CheckMs":0.1890270000003511,"solvesPerSecond":34.489887323607626},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":251,"elapsedMs":26.72303099999999,"p95CheckMs":0.11240399999996953,"solvesPerSecond":37.42090483673054}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":500000,"partialLowerBound":null,"calls":8,"elapsedMs":0.571451800000068,"p95CheckMs":0.0971295999999711,"solvesPerSecond":1749.9288653914136,"runs":[{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":8,"elapsedMs":0.5067819999999301,"p95CheckMs":0.06306399999994028,"solvesPerSecond":1973.235039918817},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":8,"elapsedMs":0.7561140000002524,"p95CheckMs":0.20182199999999284,"solvesPerSecond":1322.5518903229754},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":8,"elapsedMs":0.5485739999999169,"p95CheckMs":0.08894000000009328,"solvesPerSecond":1822.9081217851221},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":8,"elapsedMs":0.520336000000043,"p95CheckMs":0.06484000000000378,"solvesPerSecond":1921.8351219210613},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":8,"elapsedMs":0.5254530000001978,"p95CheckMs":0.06698199999982535,"solvesPerSecond":1903.119784261625}]},"theoreticalLinearCalls":251,"callReduction":31.375,"speedup":44.54065067254495},{"case":"50%","target":500000,"k":3,"n":50000,"lo":499001,"hi":501000,"rangeSize":2000,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":500000,"partialLowerBound":null,"calls":1001,"elapsedMs":105.78408660000005,"p95CheckMs":0.11240539999998873,"solvesPerSecond":9.453217701650027,"runs":[{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":1001,"elapsedMs":108.21818600000006,"p95CheckMs":0.13425800000004529,"solvesPerSecond":9.240591040770166},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":1001,"elapsedMs":105.4489509999994,"p95CheckMs":0.13011399999959394,"solvesPerSecond":9.483261715898964},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":1001,"elapsedMs":99.62714099999994,"p95CheckMs":0.1310140000005049,"solvesPerSecond":10.03742544413676},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":1001,"elapsedMs":104.2730730000003,"p95CheckMs":0.07428900000013527,"solvesPerSecond":9.590203599351073},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":1001,"elapsedMs":111.35308200000054,"p95CheckMs":0.09235199999966426,"solvesPerSecond":8.980442948134971}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":500000,"partialLowerBound":null,"calls":10,"elapsedMs":1.8786670000001322,"p95CheckMs":0.8636411999999837,"solvesPerSecond":532.2923115165858,"runs":[{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":10,"elapsedMs":0.9030240000001868,"p95CheckMs":0.25769900000068446,"solvesPerSecond":1107.3902797708513},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":10,"elapsedMs":0.8085929999997461,"p95CheckMs":0.13225499999953172,"solvesPerSecond":1236.7161229448116},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":10,"elapsedMs":0.7103520000000572,"p95CheckMs":0.09969699999965087,"solvesPerSecond":1407.752776088361},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":10,"elapsedMs":4.729718000000503,"p95CheckMs":2.2161550000000716,"solvesPerSecond":211.42909577270646},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":10,"elapsedMs":2.2416480000001684,"p95CheckMs":1.6123999999999796,"solvesPerSecond":446.10036901419176}]},"theoreticalLinearCalls":1001,"callReduction":100.1,"speedup":56.308055977984715},{"case":"50%","target":500000,"k":3,"n":50000,"lo":1,"hi":1000000,"rangeSize":1000000,"linear":{"status":"CAPPED","completedRuns":0,"answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":343.07715420000005,"p95CheckMs":0.022228199999881328,"solvesPerSecond":null,"runs":[{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":326.75751299999956,"p95CheckMs":0.021198999999796797,"solvesPerSecond":null},{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":456.26648600000044,"p95CheckMs":0.02585799999997107,"solvesPerSecond":null},{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":299.13391500000034,"p95CheckMs":0.021440000000438886,"solvesPerSecond":null},{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":290.4285380000001,"p95CheckMs":0.021176999999624968,"solvesPerSecond":null},{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":342.79931899999974,"p95CheckMs":0.02146699999957491,"solvesPerSecond":null}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":500000,"partialLowerBound":null,"calls":19,"elapsedMs":2.8352899999999863,"p95CheckMs":1.6981089999999313,"solvesPerSecond":352.697607652129,"runs":[{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":19,"elapsedMs":4.0513810000002195,"p95CheckMs":2.6427110000004177,"solvesPerSecond":246.82941446384476},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":19,"elapsedMs":3.152172999999493,"p95CheckMs":1.9876150000000052,"solvesPerSecond":317.24147120102884},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":19,"elapsedMs":0.9969430000001012,"p95CheckMs":0.09772499999962747,"solvesPerSecond":1003.0663739049259},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":19,"elapsedMs":3.048894999999902,"p95CheckMs":1.7852599999996528,"solvesPerSecond":327.9876807827203},{"status":"OPTIMAL","answer":500000,"partialLowerBound":null,"calls":19,"elapsedMs":2.9270580000002155,"p95CheckMs":1.977233999999953,"solvesPerSecond":341.63996750318114}]},"theoreticalLinearCalls":500001,"callReduction":null,"speedup":null},{"case":"99%","target":990000,"k":3,"n":50000,"lo":989902,"hi":990001,"rangeSize":100,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":990000,"partialLowerBound":null,"calls":100,"elapsedMs":11.188990199999898,"p95CheckMs":0.3111084000000119,"solvesPerSecond":89.37357010108107,"runs":[{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":100,"elapsedMs":7.719216999999844,"p95CheckMs":0.351940000000468,"solvesPerSecond":129.54681802571687},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":100,"elapsedMs":15.851644000000306,"p95CheckMs":0.9855230000002848,"solvesPerSecond":63.08493932868923},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":100,"elapsedMs":13.183422000000064,"p95CheckMs":0.08087899999918591,"solvesPerSecond":75.85284002893901},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":100,"elapsedMs":9.03811399999995,"p95CheckMs":0.06826199999977689,"solvesPerSecond":110.64255219617782},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":100,"elapsedMs":10.152553999999327,"p95CheckMs":0.06893800000034389,"solvesPerSecond":98.49738302303699}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":990000,"partialLowerBound":null,"calls":7,"elapsedMs":0.5466567999999825,"p95CheckMs":0.20319859999981418,"solvesPerSecond":1829.3013093407637,"runs":[{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":7,"elapsedMs":0.3535669999992024,"p95CheckMs":0.050288000000364264,"solvesPerSecond":2828.318253689558},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":7,"elapsedMs":0.31129799999962415,"p95CheckMs":0.04872999999952299,"solvesPerSecond":3212.356006145903},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":7,"elapsedMs":0.336528000000726,"p95CheckMs":0.048721000000114145,"solvesPerSecond":2971.5209432731976},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":7,"elapsedMs":0.2853610000001936,"p95CheckMs":0.04056199999922683,"solvesPerSecond":3504.333107885526},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":7,"elapsedMs":1.4465300000001662,"p95CheckMs":0.8276919999998427,"solvesPerSecond":691.3095476760835}]},"theoreticalLinearCalls":100,"callReduction":14.285714285714286,"speedup":20.468034423060786},{"case":"99%","target":990000,"k":3,"n":50000,"lo":989506,"hi":990005,"rangeSize":500,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":990000,"partialLowerBound":null,"calls":496,"elapsedMs":52.903549000000204,"p95CheckMs":0.14017339999991235,"solvesPerSecond":18.902323547329427,"runs":[{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":496,"elapsedMs":50.2803870000007,"p95CheckMs":0.19781400000010763,"solvesPerSecond":19.88847062772182},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":496,"elapsedMs":61.67346700000053,"p95CheckMs":0.10956900000019232,"solvesPerSecond":16.214428159195126},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":496,"elapsedMs":52.56028400000014,"p95CheckMs":0.13385699999980716,"solvesPerSecond":19.025772387378982},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":496,"elapsedMs":49.69665900000018,"p95CheckMs":0.1320159999995667,"solvesPerSecond":20.12207701930217},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":496,"elapsedMs":50.306947999999466,"p95CheckMs":0.127610999999888,"solvesPerSecond":19.877969937671644}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":990000,"partialLowerBound":null,"calls":9,"elapsedMs":1.1897844000000988,"p95CheckMs":0.8066610000001674,"solvesPerSecond":840.4884111776192,"runs":[{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":9,"elapsedMs":1.3600010000000111,"p95CheckMs":0.9265620000005583,"solvesPerSecond":735.2935769900109},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":9,"elapsedMs":2.1017830000000686,"p95CheckMs":1.7404230000001917,"solvesPerSecond":475.7865107863026},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":9,"elapsedMs":1.720542000000023,"p95CheckMs":1.2767469999998866,"solvesPerSecond":581.212199411573},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":9,"elapsedMs":0.37937800000054267,"p95CheckMs":0.041987999999946624,"solvesPerSecond":2635.8934888121335},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":9,"elapsedMs":0.38721799999984796,"p95CheckMs":0.047585000000253785,"solvesPerSecond":2582.5245727223232}]},"theoreticalLinearCalls":496,"callReduction":55.111111111111114,"speedup":44.464819844667495},{"case":"99%","target":990000,"k":3,"n":50000,"lo":988021,"hi":990020,"rangeSize":2000,"linear":{"status":"OPTIMAL","completedRuns":5,"answer":990000,"partialLowerBound":null,"calls":1981,"elapsedMs":208.02546820000006,"p95CheckMs":0.13872579999988374,"solvesPerSecond":4.807103710198498,"runs":[{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":1981,"elapsedMs":224.79088000000047,"p95CheckMs":0.16402800000014395,"solvesPerSecond":4.448579052673302},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":1981,"elapsedMs":209.88006799999948,"p95CheckMs":0.14191200000004756,"solvesPerSecond":4.7646258624234985},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":1981,"elapsedMs":195.08636399999978,"p95CheckMs":0.12733899999966525,"solvesPerSecond":5.125934891072147},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":1981,"elapsedMs":203.33723499999996,"p95CheckMs":0.1075619999992341,"solvesPerSecond":4.9179384189029625},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":1981,"elapsedMs":207.03279400000065,"p95CheckMs":0.15278800000032788,"solvesPerSecond":4.830152656878102}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":990000,"partialLowerBound":null,"calls":11,"elapsedMs":1.3484627999998338,"p95CheckMs":0.8684213999998974,"solvesPerSecond":741.5851590419278,"runs":[{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":11,"elapsedMs":1.603798000000097,"p95CheckMs":1.1119149999994988,"solvesPerSecond":623.5199195908334},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":11,"elapsedMs":2.4828129999996236,"p95CheckMs":2.0170289999996385,"solvesPerSecond":402.76895601889936},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":11,"elapsedMs":1.6343090000000302,"p95CheckMs":1.08782599999995,"solvesPerSecond":611.8793936764599},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":11,"elapsedMs":0.49670700000024226,"p95CheckMs":0.05020700000022771,"solvesPerSecond":2013.2593259195305},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":11,"elapsedMs":0.5246869999991759,"p95CheckMs":0.075130000000172,"solvesPerSecond":1905.8981831102556}]},"theoreticalLinearCalls":1981,"callReduction":180.0909090909091,"speedup":154.26859991986854},{"case":"99%","target":990000,"k":3,"n":50000,"lo":1,"hi":1000000,"rangeSize":1000000,"linear":{"status":"CAPPED","completedRuns":0,"answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":321.2160157999997,"p95CheckMs":0.021351200000026438,"solvesPerSecond":null,"runs":[{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":360.26728900000035,"p95CheckMs":0.02116699999987759,"solvesPerSecond":null},{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":295.10772,"p95CheckMs":0.021400999999968917,"solvesPerSecond":null},{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":320.78897999999936,"p95CheckMs":0.021300000000337604,"solvesPerSecond":null},{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":320.92593899999883,"p95CheckMs":0.022399999999834108,"solvesPerSecond":null},{"status":"CAPPED","answer":null,"partialLowerBound":12000,"calls":12000,"elapsedMs":308.99015099999997,"p95CheckMs":0.02048800000011397,"solvesPerSecond":null}]},"binary":{"status":"OPTIMAL","completedRuns":5,"answer":990000,"partialLowerBound":null,"calls":20,"elapsedMs":2.7489698000003044,"p95CheckMs":0.46436299999968467,"solvesPerSecond":363.77263948112096,"runs":[{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":20,"elapsedMs":1.8991350000005696,"p95CheckMs":0.1565920000002734,"solvesPerSecond":526.5555107981792},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":20,"elapsedMs":4.642821999999796,"p95CheckMs":1.566737999999532,"solvesPerSecond":215.386245692823},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":20,"elapsedMs":3.1416380000009667,"p95CheckMs":0.12414199999875564,"solvesPerSecond":318.3052916980544},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":20,"elapsedMs":1.7293869999994058,"p95CheckMs":0.08795999999892956,"solvesPerSecond":578.2395727505432},{"status":"OPTIMAL","answer":990000,"partialLowerBound":null,"calls":20,"elapsedMs":2.331867000000784,"p95CheckMs":0.38638300000093295,"solvesPerSecond":428.8409244608135}]},"theoreticalLinearCalls":990001,"callReduction":null,"speedup":null}]};
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null?'—':n.toLocaleString('en-IN',{maximumFractionDigits:2});
+const ms=n=>n==null?'—':n<.01?n.toFixed(5):n.toFixed(2);
+const num=n=>Number.isFinite(n)?n.toLocaleString('en-IN',{maximumFractionDigits:2}):'—';
+let last=null, bench=null, chosenCase='1%', busy=false;
+function parsePositions(text){
+ const clean=text.replace(/^\uFEFF/,'').trim().replace(/^position(?:s)?(?:\r?\n|,|;)/i,'');
+ if(!clean.trim())throw new Error('Enter candidate positions.');
+ const parts=clean.trim().split(/[\s,;]+/);
+ if(parts.some(p=>!/^\d+$/.test(p)))throw new Error('Use whole non-negative numbers separated by commas or new lines.');
+ return parts.map(Number);
+}
+function count(){try{$('count').textContent=fmt(parsePositions($('positions').value).length)+' candidate sites';}catch{$('count').textContent='Invalid format';}}
+$('positions').addEventListener('input',count);
+$('upload').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(file.size>2_000_000)throw new Error('File is too large (maximum 2 MB).');
+  const positions=parsePositions(await file.text());
+  if(positions.length>50000)throw new Error('Maximum 50,000 sites.');
+  $('positions').value=positions.join(', ');count();$('error').textContent='';
+ }catch(err){$('error').textContent=err.message;}finally{e.target.value='';}
+});
+$('reset').addEventListener('click',()=>{$('positions').value='0, 2, 5, 9, 14, 20';$('sensorCount').value=3;$('unit').value='m';count();run();});
+$('plannerForm').addEventListener('submit',e=>{e.preventDefault();run();});
+async function request(path,body){
+ const result = handleApi(body?'POST':'GET',path,body??null,BENCHMARK);
+ if(result.status>=400)throw new Error(result.body.error||'Request failed.');
+ return result.body;
+}
+async function run(){
+ if(busy)return;
+ $('error').textContent='';
+ try{
+  const positions=parsePositions($('positions').value),k=Number($('sensorCount').value),unit=$('unit').value;
+  if(positions.length>50000)throw new Error('Maximum 50,000 sites.');
+  busy=true;$('run').disabled=true;$('run').textContent='Calculating…';
+  const data=await request('/api/compare',{positions,k});
+  last={data,positions:[...positions].sort((a,b)=>a-b),unit};
+  render(last);
+ }catch(e){$('error').textContent=e.message; if(last)$('error').textContent+=' Previous successful result remains displayed.';}
+ finally{busy=false;$('run').disabled=false;$('run').textContent='Optimise placement';}
+}
+function render({data,positions,unit}){
+ const b=data.binary,l=data.linear,ok=b.status==='OPTIMAL';
+ $('spacing').textContent=ok?fmt(b.answer)+' '+unit:'—';
+ $('selectedCount').textContent=ok?fmt(b.selected.length):'—';
+ $('candidateSummary').textContent='of '+fmt(positions.length)+' candidate sites';
+ $('checks').textContent=fmt(b.calls);
+ $('resultStatus').textContent=ok?'Optimal':'Infeasible';$('resultStatus').className='pill '+(ok?'success':'fail');
+ $('spanLabel').textContent='Corridor span: '+fmt(data.span)+' '+unit;
+ $('export').disabled=!ok;
+ const sites=$('sites');sites.replaceChildren();
+ if(!ok){sites.textContent='No placement exists within the search bounds.';}
+ else{
+  const shown=b.selected.slice(0,100);
+  for(let i=0;i<shown.length;i++){
+   if(i>0){const gap=document.createElement('span');gap.className='gap';gap.textContent='+'+fmt(b.gaps[i-1])+' '+unit;sites.append(gap);}
+   const item=document.createElement('div');item.className='site';const tag=document.createElement('b');tag.textContent='S'+(i+1);item.append(tag,document.createTextNode(fmt(shown[i])+' '+unit));sites.append(item);
+  }
+  if(b.selected.length>100){const tag=document.createElement('p');tag.textContent='Showing 100 of '+fmt(b.selected.length)+' sites. Export to view all.';sites.append(tag);}
+ }
+ const comp=$('compare');comp.replaceChildren();
+ const max=Math.max(l.calls,b.calls,1);
+ for(const s of [l,b]){
+  const row=document.createElement('div');row.className='compare-row';
+  const head=document.createElement('strong');head.textContent=s.method==='linear'?'Linear probing':'Binary search';
+  const status=document.createElement('span');status.textContent=fmt(s.calls)+' calls · '+ms(s.elapsedMs)+' ms'+(s.status==='CAPPED'?' (capped)':'');
+  const barBg=document.createElement('div');barBg.className='bar-bg';const bar=document.createElement('div');bar.className='bar '+s.method;bar.style.width=Math.max(1,s.calls/max*100)+'%';barBg.append(bar);
+  row.append(head,status,barBg);comp.append(row);
+ }
+ $('comparisonNote').textContent=l.status==='CAPPED'?'Linear probing reached its '+fmt(data.linearCap)+'-check cap; no full runtime or speedup is claimed. Binary search completed.':data.agreement?'Both methods found the same optimum. Live time can vary with load and timer resolution.':'No optimum exists in the search range.';
+ const trace=$('trace');trace.replaceChildren();
+ for(const t of b.trace){
+  const tr=document.createElement('tr');
+  for(const val of [t.lo,t.mid,t.hi]){let td=document.createElement('td');td.textContent=fmt(val);tr.append(td);}
+  let td=document.createElement('td');td.textContent=t.feasible?'YES':'NO';td.className=t.feasible?'good':'bad';tr.append(td);trace.append(tr);
+ }
+ drawRiver();
+}
+function setupCanvas(canvas){
+ const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+ if(!w||!h)return null;
+ const ratio=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+ const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);return {ctx,w,h};
+}
+function drawRiver(){
+ const canvas=$('river'),c=setupCanvas(canvas);if(!c)return;
+ const {ctx,w,h}=c;
+ ctx.clearRect(0,0,w,h);
+ if(!last){ctx.font='14px system-ui';ctx.fillStyle='#66797b';ctx.textAlign='center';ctx.fillText('Run an optimisation to visualise your corridor',w/2,h/2);return;}
+ const {data,positions,unit}=last,selected=data.binary.selected;
+ const min=positions[0],max=positions.at(-1),span=max-min||1,x=p=>28+(p-min)/span*(w-56),y=p=>h*.5+Math.sin((p-min)/span*3*Math.PI)*10;
+ ctx.beginPath();for(let i=0;i<=150;i++){const p=min+span*i/150; if(i===0)ctx.moveTo(x(p),y(p));else ctx.lineTo(x(p),y(p));}
+ ctx.strokeStyle='#d3e9e8';ctx.lineWidth=50;ctx.lineCap='round';ctx.stroke();ctx.strokeStyle='#82bdc0';ctx.lineWidth=2;ctx.setLineDash([7,7]);ctx.stroke();ctx.setLineDash([]);
+ const selectedSet=new Set(selected),bins=new Set();
+ for(const p of positions){if(selectedSet.has(p))continue;const px=Math.round(x(p));if(bins.has(px))continue;bins.add(px);ctx.beginPath();ctx.arc(x(p),y(p),positions.length>100?2:4,0,Math.PI*2);ctx.fillStyle='#91a9a9';ctx.fill();}
+ const drawn=new Set();for(const p of selected){const px=Math.round(x(p));if(drawn.has(px))continue;drawn.add(px);ctx.beginPath();ctx.arc(x(p),y(p),selected.length>60?3:8,0,Math.PI*2);ctx.fillStyle='#087f76';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();}
+ if(selected.length<=8){
+  ctx.fillStyle='#175a51';ctx.font='bold 11px system-ui';ctx.textAlign='center';
+  for(let i=0;i<selected.length;i++){const p=selected[i];ctx.fillText('S'+(i+1),x(p),y(p)-18);}
+ }
+ ctx.fillStyle='#637b7a';ctx.font='11px system-ui';ctx.textAlign='center';
+ const tickCount=w<450?3:5;
+ for(let i=0;i<tickCount;i++){const val=Math.round(min+span*i/(tickCount-1));ctx.fillText(fmt(val)+' '+unit,x(val),h-20);}
+ ctx.textAlign='left';ctx.fillText('UPSTREAM',14,19);ctx.textAlign='right';ctx.fillText('DOWNSTREAM',w-14,19);
+}
+function download(name,text){
+ const url=URL.createObjectURL(new Blob([text],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('export').addEventListener('click',()=>{
+ if(!last||last.data.binary.status!=='OPTIMAL')return;
+ const {data,unit}=last,b=data.binary;
+ download('thresholdfit-placement.csv','sensor,position,unit,gap_from_previous\n'+b.selected.map((v,i)=>[i+1,v,unit,i?b.gaps[i-1]:''].join(',')).join('\n')+'\n');
+});
+document.querySelectorAll('.nav').forEach(button=>button.addEventListener('click',()=>{
+ const target=button.dataset.tab;
+ document.querySelectorAll('.nav').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-selected',String(b===button));});
+ $('planner').hidden=target!=='planner';$('benchmark').hidden=target!=='benchmark';
+ if(target==='benchmark'){loadBench();}else drawRiver();
+}));
+async function loadBench(){
+ if(bench){drawCharts();return;}
+ try{bench=await request('/api/benchmarks');renderBench();}catch(e){$('methodology').textContent=e.message;$('benchTable').textContent='Benchmark data could not be loaded.';}
+}
+function renderBench(){
+ const tbody=$('benchTable');tbody.replaceChildren();
+ for(const r of bench.rows){
+  for(const m of ['linear','binary']){
+   const s=r[m],tr=document.createElement('tr');
+   for(const value of [r.case,fmt(r.rangeSize),m==='linear'?'Linear':'Binary',s.status==='CAPPED'?'Capped (0/5)':s.completedRuns+'/5 complete',fmt(s.calls),ms(s.elapsedMs),ms(s.p95CheckMs),num(s.solvesPerSecond)]){
+    const td=document.createElement('td');td.textContent=value;tr.append(td);
+   }
+   tbody.append(tr);
+  }
+ }
+ $('methodology').textContent=bench.methodology.notes;
+ $('environment').textContent='Measured on '+bench.environment.node+' · '+bench.environment.cpu+' · '+bench.environment.platform+' · '+new Date(bench.generatedAt).toLocaleDateString();
+ drawCharts();
+}
+document.querySelectorAll('.case').forEach(b=>b.addEventListener('click',()=>{chosenCase=b.dataset.case;document.querySelectorAll('.case').forEach(x=>x.classList.toggle('active',x===b));drawCharts();}));
+function drawChart(id,metric){
+ if(!bench)return;
+ const c=setupCanvas($(id));if(!c)return;
+ const {ctx,w,h}=c,rows=bench.rows.filter(r=>r.case===chosenCase),left=62,right=w-14,top=12,bottom=h-32;
+ const vals=rows.flatMap(r=>[r.linear[metric],r.binary[metric]]).filter(v=>v>0);
+ const lower=Math.floor(Math.log10(Math.min(...vals))),upper=Math.max(lower+1,Math.ceil(Math.log10(Math.max(...vals))));
+ const xmin=Math.log10(rows[0].rangeSize),xmax=Math.log10(rows.at(-1).rangeSize);
+ const xp=n=>left+(Math.log10(n)-xmin)/(xmax-xmin)*(right-left);
+ const yp=n=>bottom-(Math.log10(Math.max(n,10**lower))-lower)/(upper-lower)*(bottom-top);
+ ctx.font='11px system-ui';ctx.strokeStyle='#dbe5e1';ctx.fillStyle='#66797b';ctx.textAlign='right';
+ for(let t=lower;t<=upper;t++){const v=10**t,y=yp(v);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText(v>=1?fmt(v):v.toFixed(-t),left-7,y+3);}
+ ctx.textAlign='center';for(const r of rows){const x=xp(r.rangeSize);ctx.fillText(r.rangeSize===1e6?'1M':fmt(r.rangeSize),x,bottom+19);}
+ for(const [m,color] of [['linear','#c56920'],['binary','#087f76']]){
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;
+  ctx.beginPath();let first=true;
+  for(const r of rows){if(r[m].status==='CAPPED')continue;const x=xp(r.rangeSize),y=yp(r[m][metric]);if(first){ctx.moveTo(x,y);first=false;}else ctx.lineTo(x,y);}
+  ctx.stroke();
+  for(const r of rows){const x=xp(r.rangeSize),y=yp(r[m][metric]);ctx.beginPath();
+   if(r[m].status==='CAPPED'){ctx.moveTo(x-4,y-4);ctx.lineTo(x+4,y+4);ctx.moveTo(x+4,y-4);ctx.lineTo(x-4,y+4);ctx.stroke();}
+   else{ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();}
+  }
+ }
+}
+function drawCharts(){drawChart('callsChart','calls');drawChart('timeChart','elapsedMs');}
+$('benchExport').addEventListener('click',()=>{
+ if(!bench)return;
+ const lines=['case,range_size,method,status,calls,mean_solve_ms,mean_p95_check_ms,solves_per_second'];
+ for(const r of bench.rows)for(const m of ['linear','binary']){const s=r[m];lines.push([r.case,r.rangeSize,m,s.status,s.calls,s.elapsedMs,s.p95CheckMs,s.solvesPerSecond??''].join(','));}
+ download('thresholdfit-benchmarks.csv',lines.join('\n'));
+});
+new ResizeObserver(()=>{drawRiver();drawCharts();}).observe(document.querySelector('main'));
+request('/api/health').then(()=>{$('apiStatus').textContent='Offline mode';document.querySelector('.system').classList.add('connected');}).catch(()=>{$('apiStatus').textContent='API unavailable';});
+count();drawRiver();run();
+
+</script>
+</body>
+</html>
+

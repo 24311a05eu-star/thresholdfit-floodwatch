@@ -6,6 +6,10 @@ Exact corridor infrastructure spacing for river monitoring sensors. A planning t
 
 **Scope:** spacing optimisation only. The locations are assumed to be pre-approved. The application does not predict floods, determine optimal hazard coverage, ingest sensor telemetry, or claim a real geographic map.
 
+## Quick start for beginners
+
+Open [the beginner guide](BEGINNER-GUIDE.md). On Windows, double-click `START-WINDOWS.cmd` after installing Node.js, or open `START-HERE.html` directly in a browser for the fully local offline demo (no installation; no HTTP backend). The GitHub-hosted source and the offline demo use the same algorithm.
+
 ## Run locally
 
 Requirements: Node.js 20 or later, Git. No database, API keys, authentication, or npm dependencies are required.
@@ -128,3 +132,4 @@ Built ThresholdFit — FloodWatch, a corridor infrastructure spacing planner usi
 ## Trade-offs and limitations
 
 This is an exact integer-distance max-min spacing model, not a general facility-location, uniform coverage, flood warning or hydrology model. Different sensor installation costs, mandatory sites, multiple river branches, coverage radii and changing water conditions are not part of the assigned predicate. Adding those constraints requires re-proving monotonicity and the greedy check. The UI uses a schematic corridor, not GIS data. No permanent data storage or user accounts are used. Very dense layouts show representative pixels at a fixed viewport; the export contains every selected site. Use the measured local runs instead of interpreting zero-resolution hosted timers as performance evidence.
+
