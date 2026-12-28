@@ -168,3 +168,12 @@ Built ThresholdFit — FloodWatch, a corridor infrastructure spacing planner usi
 
 This is an exact integer-distance max-min spacing model, not a general facility-location, uniform coverage, flood warning or hydrology model. Different sensor installation costs, mandatory sites, multiple river branches, coverage radii and changing water conditions are not part of the assigned predicate. Adding those constraints requires re-proving monotonicity and the greedy check. The UI uses a schematic corridor, not GIS data. No permanent data storage or user accounts are used. Very dense layouts show representative pixels at a fixed viewport; the export contains every selected site. Use the measured local runs instead of interpreting zero-resolution hosted timers as performance evidence.
 
+
+
+## Interactive expo tools
+
+- **How the algorithm works:** Replay the actual backend binary-search trace by stepping or playing it. The greedy scan highlights why each candidate is accepted or skipped; the displayed optimum and next infeasible distance establish the boundary. For large datasets, only the first 18 examined sites are shown per step.
+- **Map planner:** Click approximate candidate coordinates in the intended corridor order, or enter latitude/longitude manually. The interactive OpenStreetMap base layer requires internet access; if tiles fail, the coordinate grid and algorithm still work. The input to the unchanged core is the cumulative great-circle distance between successive points, rounded to whole metres. This is an approximation, not surveyed river distance or verified deployment sites. The sample corridor is illustrative. Select a sensor count, optimize, then transfer the offsets into the regular planner to replay and compare the searches.
+- **Custom benchmark:** Generate evenly spaced integer sites and run five live comparisons on the existing `/api/compare` endpoint. The table reports mean calls, solve time, p95 check time and completed solves/sec. Linear probing is capped at 2,500 calls per request; capped times are not completed solves or speedups. Historical assignment benchmark files and their recorded results remain unchanged.
+
+Run `npm test` for the original algorithm/API tests plus a lightweight DOM-controller regression harness using a real local HTTP API. The browser tile service and visual layout are external to this test.
