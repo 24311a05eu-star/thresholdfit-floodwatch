@@ -271,6 +271,8 @@ function mapOrigin(){
 function renderMap(){
  if($('map').hidden)return;
  const {left,top,w,h}=mapOrigin();if(!w||!h)return;
+ // Never issue an unbounded tile grid if CSS fails to load or a viewport is malformed.
+ if(w>1600||h>700){$('mapTileStatus').textContent='Map layout unavailable. Refresh the page or use coordinate entry.';return;}
  const desired=new Set(),n=2**geo.zoom;
  for(let ty=Math.floor(top/TILE);ty<=Math.floor((top+h)/TILE);ty++){
   if(ty<0||ty>=n)continue;
