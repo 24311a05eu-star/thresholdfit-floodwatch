@@ -9,7 +9,7 @@
 <body>
 <header class="top">
  <div class="brand"><span class="brandmark" aria-hidden="true">≈</span><div>ThresholdFit <small>FLOODWATCH</small></div></div>
- <nav aria-label="Main navigation"><button class="nav active" data-tab="planner" aria-selected="true">Placement planner</button><button class="nav" data-tab="benchmark" aria-selected="false">Benchmarks</button></nav>
+ <nav aria-label="Main navigation"><button class="nav active" data-tab="planner" aria-selected="true">Placement planner</button><button class="nav" data-tab="map" aria-selected="false">Map planner</button><button class="nav" data-tab="benchmark" aria-selected="false">Benchmarks</button></nav>
  <span class="system"><i></i><span id="apiStatus">Connecting</span></span>
 </header>
 <main>
@@ -47,6 +47,17 @@
   </article>
  </div>
 </div>
+<article class="panel algorithm-lab" id="algorithmLab">
+ <div class="panelhead"><div><h2>How the algorithm works</h2><p>Replay the actual binary search and greedy decisions from your latest successful solve.</p></div><span id="stepCounter" class="pill">Ready</span></div>
+ <div class="algo-summary"><div><strong>Linear probing</strong><p>Try each distance in order until the first failure.</p></div><div><strong>Binary search on answer</strong><p>If a distance works, try larger values. Otherwise, try smaller ones.</p></div></div>
+ <div class="algo-toolbar"><button id="prevStep" class="outline" disabled>← Previous</button><button id="playSteps" class="outline" disabled>▶ Play</button><button id="nextStep" class="outline" disabled>Next →</button><span id="stepInput" class="subtle"></span></div>
+ <div class="algo-values"><div><span>LOW</span><strong id="stepLow">—</strong></div><div class="mid"><span>MID · TEST DISTANCE</span><strong id="stepMid">—</strong></div><div><span>HIGH</span><strong id="stepHigh">—</strong></div></div>
+ <div class="algo-progress" aria-hidden="true"><div id="stepRange"></div><i id="stepMarker"></i></div>
+ <p id="stepExplanation" class="algo-explanation" aria-live="polite">Run an optimisation to replay its search.</p>
+ <h3>Greedy feasibility check</h3><p id="greedySummary" class="subtle"></p>
+ <div id="greedySites" class="greedy-sites"></div>
+ <p id="optimalityProof" class="proof"></p>
+</article>
 <div class="below">
  <article class="panel"><div class="panelhead"><div><h2>Algorithm comparison</h2><p>Same input and feasibility predicate</p></div></div>
  <div class="compare" id="compare"><p>Run the optimiser to compare both methods.</p></div><p class="subtle" id="comparisonNote"></p></article>
@@ -54,6 +65,30 @@
  <div class="scroll"><table><thead><tr><th>LO</th><th>MID</th><th>HI</th><th>Feasible?</th></tr></thead><tbody id="trace"><tr><td colspan="4">Awaiting calculation</td></tr></tbody></table></div></article>
 </div>
 <p class="disclaimer">FloodWatch optimises separation only, not water-level prediction, hazard coverage, or actual sensor performance. Candidate sites must be independently approved.</p>
+</section>
+<section id="map" hidden>
+ <div class="hero smallhero"><div><span class="eyebrow">GEOGRAPHIC PLANNING</span><h1>Plan sensor locations on a map.</h1><p>Click sites in upstream-to-downstream order. The same optimizer uses their approximate cumulative distances in metres.</p></div></div>
+ <div class="map-workspace">
+ <article class="panel geo-panel">
+ <div class="panelhead"><div><h2>Candidate location map</h2><p>Click to add a site; drag to pan. Zoom with the controls.</p></div><button class="outline" id="mapDemo">Load illustrative corridor</button></div>
+ <div id="geoMap" class="geo-map" role="region" aria-label="Interactive geographic map of candidate sensor locations" tabindex="0">
+ <div id="geoTiles" class="geo-tiles" aria-hidden="true"></div><canvas id="geoOverlay" aria-label="Candidate sites and selected sensor markers"></canvas>
+ <div class="geo-controls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button></div>
+ <div class="geo-attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></div>
+ </div>
+ <p id="mapTileStatus" class="subtle" aria-live="polite">Map tiles require internet access; coordinate placement works without them.</p>
+ <div class="legend"><span><i class="dot gray"></i>Candidate</span><span><i class="dot green"></i>Selected sensor</span></div>
+ </article>
+ <aside class="panel map-config"><div class="panelhead"><h2>Map configuration</h2><button id="mapClear" class="textbtn">Clear sites</button></div>
+ <label for="mapK">Sensors to install</label><input type="number" id="mapK" value="3" min="2" step="1">
+ <div class="map-coordinate"><label for="mapLat">Latitude</label><input id="mapLat" type="number" step="any" placeholder="17.37" min="-85" max="85"><label for="mapLon">Longitude</label><input id="mapLon" type="number" step="any" placeholder="78.48" min="-180" max="180"><button class="outline" id="mapAdd">Add coordinates</button></div>
+ <p class="subtle" id="mapCount">0 candidate sites</p><div class="scroll"><table><thead><tr><th>Site</th><th>Offset (m)</th></tr></thead><tbody id="mapSites"></tbody></table></div>
+ <div class="algo-toolbar"><button class="outline" id="mapUndo">Undo last</button></div>
+ <button class="primary" id="mapOptimize">Optimize map placement</button><p id="mapError" role="alert"></p>
+ <div id="mapResult" class="hint" aria-live="polite">Select two or more candidate locations.</div>
+ <button class="outline" id="mapUsePlanner">Replay in placement planner</button>
+ </aside></div>
+ <p class="disclaimer">Map distances are approximate cumulative straight-line distances between clicked sites, rounded to metres. They are not surveyed river-path lengths or approved installation sites. The illustrative corridor is not a real deployment plan.</p>
 </section>
 <section id="benchmark" hidden>
  <div class="hero smallhero"><div><span class="eyebrow">PERFORMANCE LAB</span><h1>Measure, don't just claim.</h1><p>Actual five-run comparisons over 50,000 candidate positions and a million-value search interval.</p></div><div class="hero-note"><span>REPRODUCIBLE RESULTS</span><strong>3 target boundaries</strong><small>1% · 50% · 99%</small></div></div>
@@ -64,7 +99,19 @@
  <p class="subtle">Smaller windows contain the exact boundary; the full-range linear scan stops after at most 12,000 checks. Capped runs are not completed solves or speedups.</p></article>
  <article class="panel"><div class="panelhead"><div><h2>Measured results</h2><p>Full range and completed smaller-range comparisons</p></div><button id="benchExport" class="outline">Export results</button></div>
  <div class="scroll"><table class="bench-table"><thead><tr><th>Boundary</th><th>Range size</th><th>Method</th><th>Status</th><th>Calls</th><th>Mean ms</th><th>p95 check ms</th><th>Solves/s</th></tr></thead><tbody id="benchTable"><tr><td colspan="8">Loading measured data…</td></tr></tbody></table></div></article>
- <article class="panel method"><h2>Methodology</h2><p id="methodology">Loading…</p><p id="environment" class="subtle"></p></article>
+ <article class="panel custom-bench">
+ <div class="panelhead"><div><h2>Run a custom benchmark</h2><p>Generate one deterministic dataset and run both existing API solvers on the same input five times.</p></div></div>
+ <form id="customBenchForm" class="custom-bench-form">
+ <div><label for="benchN">Candidate sites</label><input type="number" id="benchN" min="2" max="50000" value="1000" required></div>
+ <div><label for="benchRange">Maximum distance</label><input type="number" id="benchRange" min="1" max="1000000" value="10000" required></div>
+ <div><label for="benchK">Sensors</label><input type="number" id="benchK" min="2" value="5" required></div>
+ <button id="runCustomBench" class="primary" type="submit">Run 5 trials</button></form>
+ <p class="subtle">Distinct, evenly distributed integer sites; search from 0 to maximum distance (inclusive). Live API linear probing caps at 2,500 checks per trial.</p>
+ <p id="customBenchStatus" class="subtle" aria-live="polite">Choose your workload to run live.</p>
+ <div class="scroll"><table><thead><tr><th>Method</th><th>Completed</th><th>Mean calls</th><th>Mean ms</th><th>Mean p95 ms</th><th>Solves/s</th></tr></thead><tbody id="customBenchResults"><tr><td colspan="6">No custom run yet.</td></tr></tbody></table></div>
+ <div class="compare" id="customBenchBars"></div><p id="customBenchNote" class="subtle"></p>
+</article>
+<article class="panel method"><h2>Methodology</h2><p id="methodology">Loading…</p><p id="environment" class="subtle"></p></article>
 </section>
 </main>
 <footer>ThresholdFit / FloodWatch <span>Exact algorithm · Reproducible benchmarks</span></footer>
